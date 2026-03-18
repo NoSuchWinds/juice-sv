@@ -1,0 +1,381 @@
+<script lang="ts">
+  import { Button } from "$lib/components/ui/button";
+  import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
+  import { Label } from "$lib/components/ui/label";
+  import { Checkbox } from "$lib/components/ui/checkbox";
+  import * as Tabs from "$lib/components/ui/tabs";
+  import * as Card from "$lib/components/ui/card";
+  import * as Dialog from "$lib/components/ui/dialog";
+  import { TableDownloadWidget } from "$lib/components/ui/table-download-widget";
+  import { Input } from "$lib/components/ui/input";
+  import { SingleSelect } from "$lib/components/ui/single-select";
+  import * as Tooltip from "$lib/components/ui/tooltip";
+  import { NumberInput } from "$lib/components/ui/number-input";
+  import { MathField } from "$lib/components/ui/math-field";
+  import { convertLatexToMarkup, convertLatexToMathMl } from "mathlive";
+  import { MathNumberSwitch } from "$lib/components/ui/math-number-switch";
+  import * as FancyInput from "$lib/components/ui/fancy-input";
+  import {
+    ClockWidget,
+    type ClockWidgetProps,
+  } from "$lib/components/ui/clock-widget";
+
+  import { Trash2 } from "@lucide/svelte";
+  import { tableForDownload } from "$lib/data";
+  import { TimeInput } from "$lib/components/ui/time-input";
+
+  let showBookmarks = $state(true);
+  let showFullURLs = $state(false);
+  let selectedPerson = $state("pedro");
+
+  const numbers = [
+    { label: "One", value: "one" },
+    { label: "Two", value: "two" },
+    { label: "Three", value: "three" },
+    { label: "Four", value: "four" },
+    { label: "Five", value: "five" },
+    { label: "Six", value: "six" },
+    { label: "Seven", value: "seven", disabled: true },
+  ];
+  let selectedNumber = $state(numbers[0].value);
+
+  let mathFieldValue = $state("2^{\\frac{1}{12}}");
+
+  let time: ClockWidgetProps = $state({
+    includeSeconds: true,
+    clockType: "12hour",
+    hours: 4,
+    minutes: 59,
+    seconds: 55,
+    period: "am",
+  });
+  let faceSize: number = $state(192);
+</script>
+
+<div class="p-2 pb-96 bg-background text-foreground">
+  <h1 class="text-3xl font-bold mb-4">Components</h1>
+
+  <section>
+    <h2>Button</h2>
+
+    <div class="flex flex-col gap-2">
+      <div>
+        Default:
+        <Button size="default" variant="default">Primary</Button>
+        <Button size="default" variant="secondary">Secondary</Button>
+        <Button size="default" variant="destructive">Destructive</Button>
+        <Button size="default" variant="ghost">Ghost</Button>
+        <Button size="default" variant="outline">Outline</Button>
+      </div>
+      <div>
+        Small:
+        <Button size="sm" variant="default">Primary</Button>
+        <Button size="sm" variant="secondary">Secondary</Button>
+        <Button size="sm" variant="destructive">Destructive</Button>
+        <Button size="sm" variant="ghost">Ghost</Button>
+        <Button size="sm" variant="outline">Outline</Button>
+      </div>
+      <div>
+        Large:
+        <Button size="lg" variant="default">Primary</Button>
+        <Button size="lg" variant="secondary">Secondary</Button>
+        <Button size="lg" variant="destructive">Destructive</Button>
+        <Button size="lg" variant="ghost">Ghost</Button>
+        <Button size="lg" variant="outline">Outline</Button>
+      </div>
+      <div>
+        Icon:
+        <Button size="icon" variant="default">x</Button>
+        <Button size="icon" variant="secondary">x</Button>
+        <Button size="icon" variant="destructive">x</Button>
+        <Button size="icon" variant="ghost">x</Button>
+        <Button size="icon" variant="outline">x</Button>
+      </div>
+      <div>
+        Disabled:
+        <Button disabled size="default" variant="default">Primary</Button>
+        <Button disabled size="default" variant="secondary">Secondary</Button>
+        <Button disabled size="default" variant="destructive"
+          >Destructive</Button
+        >
+        <Button disabled size="default" variant="ghost">Ghost</Button>
+        <Button disabled size="default" variant="outline">Outline</Button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>DropdownMenu</h2>
+
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger>
+        {#snippet child({ props })}
+          <Button {...props}>Open menu</Button>
+        {/snippet}
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content>
+        <DropdownMenu.Group>
+          <DropdownMenu.Item inset>
+            Back
+            <DropdownMenu.Shortcut>⌘[</DropdownMenu.Shortcut>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item inset disabled>
+            Forward
+            <DropdownMenu.Shortcut>⌘]</DropdownMenu.Shortcut>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item inset>
+            Reload
+            <DropdownMenu.Shortcut>⌘R</DropdownMenu.Shortcut>
+          </DropdownMenu.Item>
+          <DropdownMenu.Sub>
+            <DropdownMenu.SubTrigger inset>More Tools</DropdownMenu.SubTrigger>
+            <DropdownMenu.SubContent>
+              <DropdownMenu.Group>
+                <DropdownMenu.Item>Save Page…</DropdownMenu.Item>
+                <DropdownMenu.Item>Create Shortcut…</DropdownMenu.Item>
+                <DropdownMenu.Item>Name Window…</DropdownMenu.Item>
+              </DropdownMenu.Group>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Group>
+                <DropdownMenu.Item>Developer Tools</DropdownMenu.Item>
+              </DropdownMenu.Group>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Group>
+                <DropdownMenu.Item variant="destructive"
+                  >Delete</DropdownMenu.Item
+                >
+              </DropdownMenu.Group>
+            </DropdownMenu.SubContent>
+          </DropdownMenu.Sub>
+        </DropdownMenu.Group>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Group>
+          <DropdownMenu.CheckboxItem bind:checked={showBookmarks}
+            >Show Bookmarks</DropdownMenu.CheckboxItem
+          >
+          <DropdownMenu.CheckboxItem bind:checked={showFullURLs}
+            >Show Full URLs</DropdownMenu.CheckboxItem
+          >
+        </DropdownMenu.Group>
+        <DropdownMenu.Separator />
+        <DropdownMenu.Group>
+          <DropdownMenu.Label inset>People</DropdownMenu.Label>
+          <DropdownMenu.RadioGroup bind:value={selectedPerson}>
+            <DropdownMenu.RadioItem value="pedro"
+              >Pedro Duarte</DropdownMenu.RadioItem
+            >
+            <DropdownMenu.RadioItem value="colm"
+              >Colm Tuite</DropdownMenu.RadioItem
+            >
+          </DropdownMenu.RadioGroup>
+        </DropdownMenu.Group>
+      </DropdownMenu.Content>
+    </DropdownMenu.Root>
+  </section>
+
+  <section>
+    <h2>Checkbox</h2>
+
+    <div class="flex items-center gap-2">
+      <Checkbox id="demo-checkbox" />
+      <Label for="demo-checkbox">Check me!</Label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tabs</h2>
+
+    <Tabs.Root value="one">
+      <Tabs.List>
+        <Tabs.Trigger value="one">Tab one</Tabs.Trigger>
+        <Tabs.Trigger value="two">Tab two</Tabs.Trigger>
+        <Tabs.Trigger value="three">Tab three</Tabs.Trigger>
+      </Tabs.List>
+      <Tabs.Content value="one">Tab one content</Tabs.Content>
+      <Tabs.Content value="two">Tab two content</Tabs.Content>
+      <Tabs.Content value="three">Tab three content</Tabs.Content>
+    </Tabs.Root>
+  </section>
+
+  <section>
+    <h2>Card</h2>
+
+    <Card.Root class="max-w-sm w-full">
+      <Card.Header>
+        <h3 class="font-bold">Card header!</h3>
+      </Card.Header>
+      <Card.Content>
+        Card content card content card card card content content content.
+      </Card.Content>
+      <Card.Footer>
+        <Button>Footer button</Button>
+      </Card.Footer>
+    </Card.Root>
+  </section>
+
+  <section>
+    <h2>Dialog</h2>
+
+    <Dialog.Root>
+      <Dialog.Trigger>
+        {#snippet child({ props })}
+          <Button {...props}>Open dialog</Button>
+        {/snippet}
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Modal dialog!</Dialog.Title>
+          <Dialog.Description
+            >Not to be confused with dialogue.</Dialog.Description
+          >
+        </Dialog.Header>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque doloribus
+        in quasi vero. Porro suscipit optio laudantium repellendus iusto earum recusandae
+        minima maxime obcaecati, id modi consequatur harum deserunt eligendi!
+        <Dialog.Footer>
+          <Dialog.Close>Close</Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog.Root>
+  </section>
+
+  <section>
+    <h2>TableDownloadWidget</h2>
+
+    <TableDownloadWidget file={tableForDownload} />
+  </section>
+
+  <section>
+    <h2>Input</h2>
+    <!-- TODO -->
+    <Input type="month" />
+  </section>
+
+  <section>
+    <h2>SingleSelect</h2>
+
+    <SingleSelect options={numbers} bind:value={selectedNumber} />
+    <SingleSelect options={numbers} bind:value={selectedNumber} size="sm" />
+  </section>
+
+  <section>
+    <h2>Tooltip</h2>
+
+    <Tooltip.Root>
+      <Tooltip.Trigger>Hover</Tooltip.Trigger>
+      <Tooltip.Content>I'm a tooltip!</Tooltip.Content>
+    </Tooltip.Root>
+  </section>
+
+  <section>
+    <h2>NumberInput</h2>
+
+    <div class="flex flex-col items-start gap-1">
+      <NumberInput
+        min={0}
+        value={25}
+        max={100}
+        step={1}
+        altstep={0.1}
+        shiftstep={10}
+        precision={0.01}
+        hideTooltip={true}
+      />
+    </div>
+  </section>
+
+  <section>
+    <h2>MathField</h2>
+
+    <MathField bind:value={mathFieldValue} />
+
+    <p>{mathFieldValue}</p>
+
+    <div class="flex flex-row gap-4">
+      <div>
+        {@html convertLatexToMarkup(mathFieldValue)}
+      </div>
+      <math display="block">
+        {@html convertLatexToMathMl(mathFieldValue)}
+      </math>
+      <math display="inline">
+        {@html convertLatexToMathMl(mathFieldValue)}
+      </math>
+    </div>
+
+    <Button
+      size="sm"
+      variant="secondary"
+      onclick={() => {
+        mathFieldValue = "12";
+      }}>Reset</Button
+    >
+  </section>
+
+  <section>
+    <h2>MathNumberSwitch</h2>
+
+    <MathNumberSwitch
+      min={0}
+      max={10}
+      value={3}
+      digitValue={3}
+      mathValue="\frac{'{1+\\sqrt{5}}'}{'{2}'}"
+    />
+  </section>
+
+  <section>
+    <h2>FancyInput</h2>
+
+    <FancyInput.Root>
+      <!-- <FancyInput.Button border="r" ariaHide={true}>Hi</FancyInput.Button> -->
+      <FancyInput.ContentArea class="gap-0.5">
+        <FancyInput.NumberField value={10} min={0} max={24} wholeDigits={2} />
+        :
+        <FancyInput.NumberField value={28} min={0} max={60} wholeDigits={2} />
+      </FancyInput.ContentArea>
+      <FancyInput.UpDown border="l" />
+      <!-- <FancyInput.Button
+        border="l"
+        ariaHide={false}
+        class="bg-destructive hover:bg-destructive/75 text-white"
+      >
+        <Trash2 size={16} />
+      </FancyInput.Button> -->
+    </FancyInput.Root>
+  </section>
+
+  <section>
+    <h2>TimeInput</h2>
+
+    <TimeInput />
+    <br />
+
+    <input type="time" name="" id="" />
+
+    <br />
+
+    <Input type="time" />
+  </section>
+
+  <section>
+    <h2>ClockWidget</h2>
+
+    <input type="range" bind:value={faceSize} min={0} max={360} />
+    <ClockWidget {...time} faceSize="{faceSize}px" />
+  </section>
+
+  <section>
+    <Input type="file" />
+  </section>
+</div>
+
+<style>
+  h2 {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading), var(--text-xl--line-height);
+    font-weight: bold;
+    margin-block-start: calc(var(--spacing) * 4);
+    margin-block-end: calc(var(--spacing) * 2);
+  }
+</style>
