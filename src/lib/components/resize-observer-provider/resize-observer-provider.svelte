@@ -1,13 +1,13 @@
 <script lang="ts" module>
-  export type ResizeObserverProviderProps = {
-    children?: Snippet;
-  };
+	export type ResizeObserverProviderProps = {
+		children?: Snippet;
+	};
 </script>
 
 <script lang="ts">
-  import type { Snippet } from "svelte";
+	import type { Snippet } from 'svelte';
 
-  let { children }: ResizeObserverProviderProps = $props();
+	let { children }: ResizeObserverProviderProps = $props();
 </script>
 
 {@render children?.()}

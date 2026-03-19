@@ -1,1 +1,22 @@
-// place files you want to import through the `$lib` alias in this folder.
+// TODO: a lot of these need props exported still
+// TODO: some components have only Foo.Bar; others also include Foo.FooBar
+
+export { Button } from './components/ui/button/index.js';
+export * as Card from './components/ui/card/index.js';
+export { Checkbox } from './components/ui/checkbox/index.js';
+export { ClockWidget } from './components/ui/clock-widget/index.js';
+export * as Dialog from './components/ui/dialog/index.js';
+export * as DropdownMenu from './components/ui/dropdown-menu/index.js';
+export * as FancyInput from './components/ui/fancy-input/index.js';
+export { Input } from './components/ui/input/index.js';
+export { Label } from './components/ui/label/index.js';
+// MathField
+// MathNumberSwitch
+export { NumberInput } from './components/ui/number-input/index.js';
+export { Popover } from './components/ui/popover/index.js';
+export * as Select from './components/ui/select/index.js';
+export { Separator } from './components/ui/separator/index.js';
+export { SingleSelect } from './components/ui/single-select/index.js';
+export { TableDownloadWidget } from './components/ui/table-download-widget/index.js';
+export * as Tabs from './components/ui/tabs/index.js';
+export * as Tooltip from './components/ui/tooltip/index.js';

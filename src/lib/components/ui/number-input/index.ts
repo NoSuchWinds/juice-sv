@@ -1,8 +1,11 @@
-import Root, {type NumberInputProps} from "./number-input.svelte";
+import Root, { type NumberInputProps } from './number-input.svelte';
 
-export {
-  Root,
-  type NumberInputProps,
-  Root as NumberInput,
-  type NumberInputProps as Props
+const NumberInput = Object.assign(Root, {
+	Root
+});
+
+export { NumberInput };
+
+export namespace NumberInput {
+	export type Props = NumberInputProps;
 }

@@ -1,50 +1,56 @@
-import Root, { type FancyInputRootProps } from "./fancy-input-root.svelte";
-import ContentArea, { type FancyInputContentAreaProps } from "./fancy-input-content-area.svelte";
-import Button, { type FancyInputButtonProps } from "./fancy-input-button.svelte";
-import ButtonStack, { type FancyInputButtonStackProps } from "./fancy-input-button-stack.svelte";
-import ButtonStackItem, { type FancyInputButtonStackItemProps } from "./fancy-input-button-stack-item.svelte";
-import UpDown, { type FancyInputUpDownProps } from "./fancy-input-up-down.svelte";
-import NumberField, { type FancyInputNumberFieldProps } from "./fancy-input-number-field copy.svelte";
-import NumberField2, { type FancyInputNumberFieldProps as FancyInputNumberFieldProps2 } from "./fancy-input-number-field.svelte";
+import Root, { type FancyInputRootProps } from './fancy-input-root.svelte';
+import ContentArea, { type FancyInputContentAreaProps } from './fancy-input-content-area.svelte';
+import Button, { type FancyInputButtonProps } from './fancy-input-button.svelte';
+import ButtonStack, { type FancyInputButtonStackProps } from './fancy-input-button-stack.svelte';
+import ButtonStackItem, {
+	type FancyInputButtonStackItemProps
+} from './fancy-input-button-stack-item.svelte';
+import UpDown, { type FancyInputUpDownProps } from './fancy-input-up-down.svelte';
+import NumberField, {
+	type FancyInputNumberFieldProps
+} from './fancy-input-number-field copy.svelte';
+import NumberField2, {
+	type FancyInputNumberFieldProps as FancyInputNumberFieldProps2
+} from './fancy-input-number-field.svelte';
 import Provider, {
-  FancyInputSubValueNumerical,
-  FancyInputSubValueOrderedList,
-  type FancyInputSubValue,
-  type FancyInputProviderProps
-} from "./fancy-input-provider.svelte";
+	FancyInputSubValueNumerical,
+	FancyInputSubValueOrderedList,
+	type FancyInputSubValue,
+	type FancyInputProviderProps
+} from './fancy-input-provider.svelte';
 
 export {
-  Root,
-  type FancyInputRootProps,
-  type FancyInputRootProps as RootProps,
-  ContentArea,
-  type FancyInputContentAreaProps,
-  type FancyInputContentAreaProps as ContentAreaProps,
-  Button,
-  type FancyInputButtonProps,
-  type FancyInputButtonProps as ButtonProps,
-  ButtonStack,
-  type FancyInputButtonStackProps,
-  type FancyInputButtonStackProps as ButtonStackProps,
-  ButtonStackItem,
-  type FancyInputButtonStackItemProps,
-  type FancyInputButtonStackItemProps as ButtonStackItemProps,
-  UpDown,
-  type FancyInputUpDownProps,
-  type FancyInputUpDownProps as UpDownProps,
-  NumberField,
-  type FancyInputNumberFieldProps,
-  type FancyInputNumberFieldProps as NumberFieldProps,
-  NumberField2,
-  type FancyInputNumberFieldProps2,
-  type FancyInputNumberFieldProps2 as NumberFieldProps2,
-  Provider,
-  FancyInputSubValueNumerical,
-  FancyInputSubValueNumerical as SubValueNumerical,
-  FancyInputSubValueOrderedList,
-  FancyInputSubValueOrderedList as SubValueOrderedList,
-  type FancyInputSubValue,
-  type FancyInputSubValue as SubValue,
-  type FancyInputProviderProps,
-  type FancyInputProviderProps as ProviderProps,
-}
+	Root,
+	type FancyInputRootProps,
+	type FancyInputRootProps as RootProps,
+	ContentArea,
+	type FancyInputContentAreaProps,
+	type FancyInputContentAreaProps as ContentAreaProps,
+	Button,
+	type FancyInputButtonProps,
+	type FancyInputButtonProps as ButtonProps,
+	ButtonStack,
+	type FancyInputButtonStackProps,
+	type FancyInputButtonStackProps as ButtonStackProps,
+	ButtonStackItem,
+	type FancyInputButtonStackItemProps,
+	type FancyInputButtonStackItemProps as ButtonStackItemProps,
+	UpDown,
+	type FancyInputUpDownProps,
+	type FancyInputUpDownProps as UpDownProps,
+	NumberField,
+	type FancyInputNumberFieldProps,
+	type FancyInputNumberFieldProps as NumberFieldProps,
+	NumberField2,
+	type FancyInputNumberFieldProps2,
+	type FancyInputNumberFieldProps2 as NumberFieldProps2,
+	Provider,
+	FancyInputSubValueNumerical,
+	FancyInputSubValueNumerical as SubValueNumerical,
+	FancyInputSubValueOrderedList,
+	FancyInputSubValueOrderedList as SubValueOrderedList,
+	type FancyInputSubValue,
+	type FancyInputSubValue as SubValue,
+	type FancyInputProviderProps,
+	type FancyInputProviderProps as ProviderProps
+};

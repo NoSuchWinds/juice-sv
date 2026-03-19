@@ -1,6 +1,3 @@
-import Root from "./math-field.svelte"
+import Root from './math-field.svelte';
 
-export {
-  Root,
-  Root as MathField
-}
+export { Root, Root as MathField };

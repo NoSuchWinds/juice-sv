@@ -1,6 +1,3 @@
-import MathNumberSwitch from "./math-number-switch.svelte";
+import MathNumberSwitch from './math-number-switch.svelte';
 
-export {
-  MathNumberSwitch,
-  MathNumberSwitch as Root
-}
+export { MathNumberSwitch, MathNumberSwitch as Root };

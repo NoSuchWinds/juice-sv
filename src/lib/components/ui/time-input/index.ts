@@ -1,8 +1,7 @@
-import Root, { type TimeInputProps } from "./time-input.svelte";
+import Root, { type TimeInputProps } from './time-input.svelte';
 
-export {
-  Root,
-  Root as TimeInput,
-  type TimeInputProps as Props,
-  type TimeInputProps,
+export { Root as TimeInput };
+
+export namespace TimeInput {
+	export type Props = TimeInputProps;
 }
