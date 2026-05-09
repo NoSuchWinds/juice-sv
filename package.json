@@ -1,6 +1,6 @@
 {
 	"name": "@nosuchwinds/unidentified-sv",
-	"version": "0.0.7",
+	"version": "0.0.8",
 	"scripts": {
 		"test": "exit 0",
 		"dev": "vite dev",
@@ -30,7 +30,12 @@
 			"svelte": "./dist/index.js",
 			"default": "./dist/index.js"
 		},
-		"./theme.css": "./dist/theme.css"
+		"./theme.css": "./dist/theme.css",
+		"./icons": {
+			"types": "./dist/lucide-icons.d.ts",
+			"svelte": "./dist/lucide-icons.js",
+			"default": "./dist/lucide-icons.js"
+		}
 	},
 	"dependencies": {
 		"@internationalized/date": "^3.11.0",
