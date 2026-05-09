@@ -1,25 +1,28 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
-	import { Label } from '$lib/components/ui/label';
-	import { Checkbox } from '$lib/components/ui/checkbox';
-	import * as Tabs from '$lib/components/ui/tabs';
-	import * as Card from '$lib/components/ui/card';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { TableDownloadWidget } from '$lib/components/ui/table-download-widget';
-	import { Input } from '$lib/components/ui/input';
-	import { SingleSelect } from '$lib/components/ui/single-select';
-	import * as Tooltip from '$lib/components/ui/tooltip';
-	import { NumberInput } from '$lib/components/ui/number-input';
-	import { MathField } from '$lib/components/ui/math-field';
+	import {
+		Button,
+		DropdownMenu,
+		Label,
+		Checkbox,
+		Tabs,
+		Card,
+		Dialog,
+		TableDownloadWidget,
+		Input,
+		SingleSelect,
+		Tooltip,
+		NumberInput,
+		// MathField,
+		// MathNumberSwitch,
+		FancyInput,
+		ClockWidget,
+		TimeInput
+	} from '$lib/index.js';
+
 	import { convertLatexToMarkup, convertLatexToMathMl } from 'mathlive';
-	import { MathNumberSwitch } from '$lib/components/ui/math-number-switch';
-	import * as FancyInput from '$lib/components/ui/fancy-input';
-	import { ClockWidget, type ClockWidgetProps } from '$lib/components/ui/clock-widget';
 
 	import { Trash2 } from '@lucide/svelte';
-	import { tableForDownload } from '$lib/data';
-	import { TimeInput } from '$lib/components/ui/time-input';
+	import { tableForDownload } from '$lib/data.js';
 
 	let showBookmarks = $state(true);
 	let showFullURLs = $state(false);
@@ -38,7 +41,7 @@
 
 	let mathFieldValue = $state('2^{\\frac{1}{12}}');
 
-	let time: ClockWidgetProps = $state({
+	let time: ClockWidget.Props = $state({
 		includeSeconds: true,
 		clockType: '12hour',
 		hours: 4,
@@ -269,7 +272,7 @@
 		</div>
 	</section>
 
-	<section>
+	<!-- <section>
 		<h2>MathField</h2>
 
 		<MathField bind:value={mathFieldValue} />
@@ -307,7 +310,7 @@
 			digitValue={3}
 			mathValue="\frac{'{1+\\sqrt{5}}'}{'{2}'}"
 		/>
-	</section>
+	</section> -->
 
 	<section>
 		<h2>FancyInput</h2>

@@ -19,4 +19,5 @@ export { Separator } from './components/ui/separator/index.js';
 export { SingleSelect } from './components/ui/single-select/index.js';
 export { TableDownloadWidget } from './components/ui/table-download-widget/index.js';
 export * as Tabs from './components/ui/tabs/index.js';
+export { TimeInput } from './components/ui/time-input/index.js';
 export * as Tooltip from './components/ui/tooltip/index.js';

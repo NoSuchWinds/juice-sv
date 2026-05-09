@@ -1,6 +1,6 @@
 {
 	"name": "@nosuchwinds/unidentified-sv",
-	"version": "0.0.4",
+	"version": "0.0.5",
 	"scripts": {
 		"test": "exit 0",
 		"dev": "vite dev",
@@ -28,7 +28,8 @@
 		".": {
 			"types": "./dist/index.d.ts",
 			"svelte": "./dist/index.js"
-		}
+		},
+		"./theme.css": "./dist/theme.css"
 	},
 	"dependencies": {
 		"@internationalized/date": "^3.11.0",
@@ -37,7 +38,7 @@
 		"clsx": "^2.1.1",
 		"tailwind-merge": "^3.5.0",
 		"tailwind-variants": "^3.2.2",
-		"mathlive": "^0.108.3",
+		"mathlive": "^0.109.0",
 		"uuid": "^13.0.0"
 	},
 	"peerDependencies": {

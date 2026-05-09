@@ -1,7 +1,5 @@
 <script lang="ts">
 	// TODO: fix
-	// TODO: maybe get rid of keypress sounds
-	// TODO: maybe switch to CDN instead of self-hosted
 	import 'mathlive';
 	import { type MathfieldElementAttributes, type MathfieldElement } from 'mathlive';
 	import { onMount } from 'svelte';

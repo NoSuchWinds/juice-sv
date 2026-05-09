@@ -1,65 +1,26 @@
-# Svelte library
+# UnIdentified
 
-Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
+A UI and component library for SvelteKit apps, based on [shadcn-svelte](https://shadcn-svelte.com/) and [bits-ui](https://www.bits-ui.com/).
 
-Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
+This project is not intended for general use; rather, it's a way for me to centralize and reuse my UI code across all my projects. The project is designed to fit my specific use cases, and breaking changes may come without warning. You are of course welcome to use this package, or copy some of its code, but I would instead recommend using [shadcn-svelte](https://shadcn-svelte.com/) to build your own library.
 
-## Creating a project
+## Installing
 
-If you're seeing this, you've probably already done this step. Congrats!
+Include the following in `.npmrc`:
 
-```sh
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
+```
+@nosuchwinds:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
-To recreate this project with the same configuration:
+Include the following in `.env`:
 
-```sh
-# recreate this project
-pnpm dlx sv@0.12.4 create --template library --types ts --add prettier tailwindcss="plugins:none" --install pnpm unidentified-sv
+```
+GITHUB_TOKEN="op://Personal/Github/6wpac6ovr65wzfvkh4xdjwzxry"
 ```
 
-## Developing
+Run:
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-Everything inside `src/lib` is part of your library, everything inside `src/routes` can be used as a showcase or preview app.
-
-## Building
-
-To build your library:
-
-```sh
-npm pack
-```
-
-To create a production version of your showcase app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-
-## Publishing
-
-Go into the `package.json` and give your package the desired name through the `"name"` option. Also consider adding a `"license"` field and point it to a `LICENSE` file which you can create from a template (one popular option is the [MIT license](https://opensource.org/license/mit/)).
-
-To publish your library to [npm](https://www.npmjs.com):
-
-```sh
-npm publish
+```bash
+op run --env-file="./.env" -- pnpm add @nosuchwinds/unidentified-sv
 ```
