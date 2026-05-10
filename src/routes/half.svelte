@@ -16,7 +16,8 @@
 		// MathNumberSwitch,
 		FancyInput,
 		ClockWidget,
-		TimeInput
+		TimeInput,
+		RadioGroup
 	} from '$lib/index.js';
 
 	import { convertLatexToMarkup, convertLatexToMathMl } from 'mathlive';
@@ -355,6 +356,20 @@
 
 	<section>
 		<Input type="file" />
+	</section>
+
+	<section>
+		<h2>Radio Group</h2>
+		<RadioGroup.Root bind:value={selectedPerson}>
+			<div class="flex flex-row items-center gap-2">
+				<RadioGroup.Item value="pedro" id="pedro" />
+				<Label for="pedro">Pedro Duarte</Label>
+			</div>
+			<div class="flex flex-row items-center gap-2">
+				<RadioGroup.Item value="colm" id="colm" />
+				<Label for="colm">Colm Tuite</Label>
+			</div>
+		</RadioGroup.Root>
 	</section>
 </div>
 

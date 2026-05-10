@@ -21,3 +21,4 @@ export { TableDownloadWidget } from './components/ui/table-download-widget/index
 export * as Tabs from './components/ui/tabs/index.js';
 export { TimeInput } from './components/ui/time-input/index.js';
 export * as Tooltip from './components/ui/tooltip/index.js';
+export * as RadioGroup from './components/ui/radio-group/index.js';
