@@ -4,6 +4,7 @@
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant hocus (&:hover, &:focus-visible);
 
 :root {
 	--accent-hue-oklch: 52.94;
