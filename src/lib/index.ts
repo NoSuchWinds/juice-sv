@@ -1,7 +1,9 @@
 // TODO: a lot of these need props exported still
 // TODO: some components have only Foo.Bar; others also include Foo.FooBar
 
-export { Button } from './components/ui/button/index.js';
+export { ButtonOld } from './components/ui/button-old/index.ts';
+export { Button } from './components/ui/button/index.ts';
+export * as ButtonGroup from './components/ui/button-group/index.js';
 export * as Card from './components/ui/card/index.js';
 export { Checkbox } from './components/ui/checkbox/index.js';
 export { ClockWidget } from './components/ui/clock-widget/index.js';

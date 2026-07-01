@@ -1,6 +1,8 @@
 <script lang="ts">
 	import {
+		ButtonOld,
 		Button,
+		ButtonGroup,
 		DropdownMenu,
 		Label,
 		Checkbox,
@@ -22,8 +24,9 @@
 
 	import { convertLatexToMarkup, convertLatexToMathMl } from 'mathlive';
 
-	import { Trash2 } from '@lucide/svelte';
+	import { Trash2, X } from '@lucide/svelte';
 	import { tableForDownload } from '$lib/data.js';
+	import { onMount } from 'svelte';
 
 	let showBookmarks = $state(true);
 	let showFullURLs = $state(false);
@@ -42,7 +45,15 @@
 
 	let mathFieldValue = $state('2^{\\frac{1}{12}}');
 
-	let time: ClockWidget.Props = $state({
+	let timeWidgetTime: Temporal.PlainTime = $state(new Temporal.PlainTime(2, 23));
+	$inspect(timeWidgetTime);
+	onMount(() => {
+		setTimeout(() => {
+			timeWidgetTime = new Temporal.PlainTime(4, 59);
+		}, 2000);
+	});
+
+	let clockWidgetTime: ClockWidget.Props = $state({
 		includeSeconds: true,
 		clockType: '12hour',
 		hours: 4,
@@ -57,16 +68,64 @@
 	<h1 class="mb-4 text-3xl font-bold">Components</h1>
 
 	<section>
+		<h2>ButtonOld</h2>
+
+		<div class="flex flex-col gap-2">
+			<div>
+				Small:
+				<ButtonOld size="sm" variant="default">Primary</ButtonOld>
+				<ButtonOld size="sm" variant="secondary">Secondary</ButtonOld>
+				<ButtonOld size="sm" variant="destructive">Destructive</ButtonOld>
+				<ButtonOld size="sm" variant="ghost">Ghost</ButtonOld>
+				<ButtonOld size="sm" variant="outline">Outline</ButtonOld>
+			</div>
+			<div>
+				Default:
+				<ButtonOld size="default" variant="default">Primary</ButtonOld>
+				<ButtonOld size="default" variant="secondary">Secondary</ButtonOld>
+				<ButtonOld size="default" variant="destructive">Destructive</ButtonOld>
+				<ButtonOld size="default" variant="ghost">Ghost</ButtonOld>
+				<ButtonOld size="default" variant="outline">Outline</ButtonOld>
+			</div>
+			<div>
+				Large:
+				<ButtonOld size="lg" variant="default">Primary</ButtonOld>
+				<ButtonOld size="lg" variant="secondary">Secondary</ButtonOld>
+				<ButtonOld size="lg" variant="destructive">Destructive</ButtonOld>
+				<ButtonOld size="lg" variant="ghost">Ghost</ButtonOld>
+				<ButtonOld size="lg" variant="outline">Outline</ButtonOld>
+			</div>
+			<div>
+				Icon:
+				<ButtonOld size="icon" variant="default"><X /></ButtonOld>
+				<ButtonOld size="icon" variant="secondary"><X /></ButtonOld>
+				<ButtonOld size="icon" variant="destructive"><X /></ButtonOld>
+				<ButtonOld size="icon" variant="ghost"><X /></ButtonOld>
+				<ButtonOld size="icon" variant="outline"><X /></ButtonOld>
+			</div>
+			<div>
+				Disabled:
+				<ButtonOld disabled size="default" variant="default">Primary</ButtonOld>
+				<ButtonOld disabled size="default" variant="secondary">Secondary</ButtonOld>
+				<ButtonOld disabled size="default" variant="destructive">Destructive</ButtonOld>
+				<ButtonOld disabled size="default" variant="ghost">Ghost</ButtonOld>
+				<ButtonOld disabled size="default" variant="outline">Outline</ButtonOld>
+			</div>
+		</div>
+	</section>
+
+	<section class="">
 		<h2>Button</h2>
 
 		<div class="flex flex-col gap-2">
 			<div>
-				Default:
-				<Button size="default" variant="default">Primary</Button>
-				<Button size="default" variant="secondary">Secondary</Button>
-				<Button size="default" variant="destructive">Destructive</Button>
-				<Button size="default" variant="ghost">Ghost</Button>
-				<Button size="default" variant="outline">Outline</Button>
+				Extra small:
+				<Button size="xs" variant="default">Primary</Button>
+				<Button size="xs" variant="secondary">Secondary</Button>
+				<Button size="xs" variant="destructive">Destructive</Button>
+				<Button size="xs" variant="ghost">Ghost</Button>
+				<Button size="xs" variant="outline">Outline</Button>
+				<Button size="icon-xs" variant="outline"><X /></Button>
 			</div>
 			<div>
 				Small:
@@ -75,6 +134,16 @@
 				<Button size="sm" variant="destructive">Destructive</Button>
 				<Button size="sm" variant="ghost">Ghost</Button>
 				<Button size="sm" variant="outline">Outline</Button>
+				<Button size="icon-sm" variant="outline"><X /></Button>
+			</div>
+			<div>
+				Default:
+				<Button size="default" variant="default">Primary</Button>
+				<Button size="default" variant="secondary">Secondary</Button>
+				<Button size="default" variant="destructive">Destructive</Button>
+				<Button size="default" variant="ghost">Ghost</Button>
+				<Button size="default" variant="outline">Outline</Button>
+				<Button size="icon" variant="outline">X</Button>
 			</div>
 			<div>
 				Large:
@@ -83,14 +152,15 @@
 				<Button size="lg" variant="destructive">Destructive</Button>
 				<Button size="lg" variant="ghost">Ghost</Button>
 				<Button size="lg" variant="outline">Outline</Button>
+				<Button size="icon-lg" variant="outline"><X /></Button>
 			</div>
 			<div>
 				Icon:
-				<Button size="icon" variant="default">x</Button>
-				<Button size="icon" variant="secondary">x</Button>
-				<Button size="icon" variant="destructive">x</Button>
-				<Button size="icon" variant="ghost">x</Button>
-				<Button size="icon" variant="outline">x</Button>
+				<Button size="icon" variant="default"><X /></Button>
+				<Button size="icon" variant="secondary"><X /></Button>
+				<Button size="icon" variant="destructive"><X /></Button>
+				<Button size="icon" variant="ghost"><X /></Button>
+				<Button size="icon" variant="outline"><X /></Button>
 			</div>
 			<div>
 				Disabled:
@@ -100,7 +170,49 @@
 				<Button disabled size="default" variant="ghost">Ghost</Button>
 				<Button disabled size="default" variant="outline">Outline</Button>
 			</div>
+			<div class="flex flex-row items-stretch">
+				<div class="bg-secondary flex flex-col items-center gap-2 px-4 py-2">
+					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
+					<Button size="default" variant="destructive">Hello</Button>
+				</div>
+				<div class="flex flex-col items-center gap-2 bg-gray-200 px-4 py-2">
+					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
+					<Button size="default" variant="destructive">Hello</Button>
+				</div>
+				<div class="flex flex-col items-center gap-2 bg-gray-300 px-4 py-2">
+					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
+					<Button size="default" variant="destructive">Hello</Button>
+				</div>
+				<div class="flex flex-col items-center gap-2 bg-slate-300 px-4 py-2">
+					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
+					<Button size="default" variant="destructive">Hello</Button>
+				</div>
+				<div class="flex flex-col items-center gap-2 bg-gray-700 px-4 py-2">
+					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
+					<Button size="default" variant="destructive">Hello</Button>
+				</div>
+				<div class="flex flex-col items-center gap-2 bg-black px-4 py-2">
+					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
+					<Button size="default" variant="destructive">Hello</Button>
+				</div>
+			</div>
 		</div>
+	</section>
+
+	<section>
+		<h2>ButtonGroup</h2>
+
+		<ButtonGroup.Root>
+			<Button variant="outline" size="default">One</Button>
+			<Button variant="outline" size="default">Two</Button>
+			<Button variant="outline" size="default">Three</Button>
+		</ButtonGroup.Root>
+
+		<ButtonGroup.Root>
+			<Button size="icon" variant="secondary"><Trash2 /></Button>
+			<Button size="icon" variant="secondary"><Trash2 /></Button>
+			<Button size="icon" variant="secondary"><Trash2 /></Button>
+		</ButtonGroup.Root>
 	</section>
 
 	<section>
@@ -109,7 +221,7 @@
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
 				{#snippet child({ props })}
-					<Button {...props}>Open menu</Button>
+					<ButtonOld {...props}>Open menu</ButtonOld>
 				{/snippet}
 			</DropdownMenu.Trigger>
 			<DropdownMenu.Content>
@@ -199,7 +311,7 @@
 			</Card.Header>
 			<Card.Content>Card content card content card card card content content content.</Card.Content>
 			<Card.Footer>
-				<Button>Footer button</Button>
+				<ButtonOld>Footer button</ButtonOld>
 			</Card.Footer>
 		</Card.Root>
 	</section>
@@ -210,7 +322,7 @@
 		<Dialog.Root>
 			<Dialog.Trigger>
 				{#snippet child({ props })}
-					<Button {...props}>Open dialog</Button>
+					<ButtonOld {...props}>Open dialog</ButtonOld>
 				{/snippet}
 			</Dialog.Trigger>
 			<Dialog.Content>
@@ -337,7 +449,7 @@
 	<section>
 		<h2>TimeInput</h2>
 
-		<TimeInput />
+		<TimeInput bind:time={timeWidgetTime} />
 		<br />
 
 		<input type="time" name="" id="" />
@@ -351,7 +463,7 @@
 		<h2>ClockWidget</h2>
 
 		<input type="range" bind:value={faceSize} min={0} max={360} />
-		<ClockWidget {...time} faceSize="{faceSize}px" />
+		<ClockWidget {...clockWidgetTime} faceSize="{faceSize}px" />
 	</section>
 
 	<section>

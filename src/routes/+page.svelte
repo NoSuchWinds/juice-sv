@@ -11,7 +11,7 @@
 
 <div class="grid grid-cols-2">
 	<Half />
-	<!-- <div class="dark">
-    <Half />
-  </div> -->
+	<div class="dark">
+		<Half />
+	</div>
 </div>
