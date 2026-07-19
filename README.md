@@ -24,3 +24,10 @@ Run:
 ```bash
 op run --env-file="./.env" -- pnpm add @nosuchwinds/unidentified-sv
 ```
+
+Include the following in `src/routes/layout.css`:
+
+```
+@source '../../node_modules/@nosuchwinds/unidentified-sv/dist';
+@import '../../node_modules/@nosuchwinds/unidentified-sv/dist/theme.css';
+```
