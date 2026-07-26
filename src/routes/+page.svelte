@@ -9,9 +9,9 @@
 
 <input type="range" bind:value={accentHue} min={0} max={360} />
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-1">
 	<Half />
-	<div class="dark">
-		<Half />
-	</div>
+	<!-- <div class="dark">
+    <Half />
+  </div> -->
 </div>

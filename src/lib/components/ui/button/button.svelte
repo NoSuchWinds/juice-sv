@@ -36,6 +36,7 @@
 			size: 'default'
 		}
 	});
+	// TODO: Text doesn't move down at the same rate/time as the button when pressed. (Only on Firefox though—probably out of my control.)
 	export type ButtonVariant = VariantProps<typeof buttonVariants>['variant'];
 	export type ButtonSize = VariantProps<typeof buttonVariants>['size'];
 	export type ButtonProps = WithElementRef<HTMLButtonAttributes> &

@@ -46,12 +46,12 @@
 	let mathFieldValue = $state('2^{\\frac{1}{12}}');
 
 	let timeWidgetTime: Temporal.PlainTime = $state(new Temporal.PlainTime(2, 23));
-	$inspect(timeWidgetTime);
-	onMount(() => {
-		setTimeout(() => {
-			timeWidgetTime = new Temporal.PlainTime(4, 59);
-		}, 2000);
-	});
+	// $inspect(timeWidgetTime);
+	// onMount(() => {
+	// 	setTimeout(() => {
+	// 		timeWidgetTime = new Temporal.PlainTime(4, 59);
+	// 	}, 2000);
+	// });
 
 	let clockWidgetTime: ClockWidget.Props = $state({
 		includeSeconds: true,
@@ -212,6 +212,35 @@
 			<Button size="icon" variant="secondary"><Trash2 /></Button>
 			<Button size="icon" variant="secondary"><Trash2 /></Button>
 			<Button size="icon" variant="secondary"><Trash2 /></Button>
+		</ButtonGroup.Root>
+
+		<h3>With tooltip</h3>
+
+		<ButtonGroup.Root>
+			<Tooltip.Root>
+				<Tooltip.Trigger>
+					<Button variant="outline" size="icon">1</Button>
+				</Tooltip.Trigger>
+				<Tooltip.Content>
+					<p>One</p>
+				</Tooltip.Content>
+			</Tooltip.Root>
+			<Tooltip.Root>
+				<Tooltip.Trigger>
+					<Button variant="outline" size="icon">2</Button>
+				</Tooltip.Trigger>
+				<Tooltip.Content>
+					<p>Two</p>
+				</Tooltip.Content>
+			</Tooltip.Root>
+			<Tooltip.Root>
+				<Tooltip.Trigger>
+					<Button variant="outline" size="icon">3</Button>
+				</Tooltip.Trigger>
+				<Tooltip.Content>
+					<p>Three</p>
+				</Tooltip.Content>
+			</Tooltip.Root>
 		</ButtonGroup.Root>
 	</section>
 

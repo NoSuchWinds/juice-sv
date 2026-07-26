@@ -62,6 +62,7 @@
 	// TODO: implement read-only mode
 	// TODO: implement better-than-floating-point precision
 	// TODO: customizably multiple fields to allow for input of, say, time
+	// TODO: precision=0 causes page to hang
 
 	let widgetEl: HTMLElement | null = null;
 	let display: HTMLElement | null = null;

@@ -6,6 +6,8 @@ const Root = TooltipPrimitive.Root;
 const Provider = TooltipPrimitive.Provider;
 const Portal = TooltipPrimitive.Portal;
 
+// TODO: if I have a button inside of a Tooltip.Trigger, you first tab to the Tooltip.Trigger to open the tooltip, then you have to tab again to get to the button, and the tooltip closes.
+
 export {
 	Root,
 	Trigger,

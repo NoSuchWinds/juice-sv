@@ -183,6 +183,25 @@
 						.join(', ')}
 				{/if}
 			</summary>
+			<div class="mt-1 flex flex-row gap-2 text-sm">
+				<!-- TODO: buttons sometimes don't work? -->
+				<Button size="xs" variant="secondary" onclick={() => (colsToInclude = allColNames)}
+					>Select all</Button
+				>
+				<Button size="xs" variant="secondary" onclick={() => (colsToInclude.length = 0)}
+					>Deselect all</Button
+				>
+				<Button
+					size="xs"
+					variant="secondary"
+					onclick={() => {
+						colsToInclude.length = 0;
+						allCols.forEach((e) => {
+							if (e.includeByDefault !== false) colsToInclude.push(e.name);
+						});
+					}}>Reset selection</Button
+				>
+			</div>
 			<ul>
 				{#each file.schema as column}
 					<li>
@@ -238,25 +257,6 @@
 					</li>
 				{/each}
 			</ul>
-			<div class="mt-1 flex flex-row gap-2 text-sm">
-				<!-- TODO: buttons sometimes don't work? -->
-				<Button size="sm" variant="outline" onclick={() => (colsToInclude = allColNames)}
-					>Select all</Button
-				>
-				<Button size="sm" variant="outline" onclick={() => (colsToInclude.length = 0)}
-					>Deselect all</Button
-				>
-				<Button
-					size="sm"
-					variant="outline"
-					onclick={() => {
-						colsToInclude.length = 0;
-						allCols.forEach((e) => {
-							if (e.includeByDefault !== false) colsToInclude.push(e.name);
-						});
-					}}>Reset selection</Button
-				>
-			</div>
 		</details>
 	</div>
 	<div class="flex flex-col gap-2 border-b p-2">
