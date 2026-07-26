@@ -1,6 +1,6 @@
 {
 	"name": "@nosuchwinds/unidentified-sv",
-	"version": "0.0.14",
+	"version": "0.0.15",
 	"scripts": {
 		"test": "exit 0",
 		"dev": "vite dev",
