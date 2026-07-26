@@ -6,6 +6,10 @@
 @custom-variant dark (&:is(.dark *));
 @custom-variant hocus (&:hover, &:focus-visible);
 
+@utility focus-ring {
+	@apply focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 transition-all outline-none focus-visible:ring-3 aria-invalid:ring-3;
+}
+
 :root {
 	--accent-hue-oklch: 52.94;
 	--accent-hue-hsl: 27.57;

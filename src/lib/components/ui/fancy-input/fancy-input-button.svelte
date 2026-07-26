@@ -25,7 +25,7 @@
 {#if ariaHide}
 	<div
 		class={cn(
-			'bg-secondary text-secondary-foreground hover:bg-secondary-hover flex items-center px-1 group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',
+			'bg-secondary text-secondary-foreground hover:bg-secondary-hover focus-ring flex items-center px-1 group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',
 			border.includes('r') ? 'border-r-input border-r' : '',
 			border.includes('l') ? 'border-l-input border-l' : '',
 			className
@@ -38,7 +38,7 @@
 {:else}
 	<button
 		class={cn(
-			'bg-secondary text-secondary-foreground hover:bg-secondary-hover flex cursor-pointer items-center px-1 group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',
+			'bg-secondary text-secondary-foreground hover:bg-secondary-hover focus-ring flex cursor-pointer items-center px-1 group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',
 			border.includes('r') ? 'border-r-input border-r' : '',
 			border.includes('l') ? 'border-l-input border-l' : '',
 			className

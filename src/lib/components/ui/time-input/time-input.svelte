@@ -1,57 +1,57 @@
 <script lang="ts" module>
 	export type TimeInputProps = {
-		hour: number;
-		minute: number;
+		time: Temporal.PlainTime;
+		showSeconds?: boolean;
+		show24Hour?: boolean;
+		// hour: number;
+		// minute: number;
 	};
 </script>
 
 <script lang="ts">
 	import { FancyInput } from '$lib/index.js';
 	import { Clock } from '@lucide/svelte';
+	import type { NumberFieldActions } from '../fancy-input/fancy-input-number-field.svelte';
+	import Button from '../button/button.svelte';
 
-	let values = $state([
-		new FancyInput.SubValueNumerical({
-			name: 'hour',
-			order: 0,
-			value: 10,
-			min: 0,
-			max: 23,
-			afterMin: 'wrapAround',
-			afterMax: 'wrapAround',
-			stringify: {
-				fractionDigits: 0,
-				wholeDigits: 2
-			}
-		}),
-		new FancyInput.SubValueNumerical({
-			name: 'minute',
-			order: 1,
-			value: 28,
-			shiftStep: 5,
-			min: 0,
-			max: 59,
-			afterMin: (getSubValueByName) => {
-				getSubValueByName('minute')?.setValue(59);
-				getSubValueByName('hour')?.increment(null, -1);
-			},
-			afterMax: (getSubValueByName) => {
-				getSubValueByName('minute')?.setValue(0);
-				getSubValueByName('hour')?.increment(null, +1);
-			},
-			stringify: {
-				fractionDigits: 0,
-				wholeDigits: 2
-			}
-		})
-	]);
+	let { time = $bindable(), showSeconds = false, show24Hour = true }: TimeInputProps = $props();
+
+	let hour = $state(2);
+	let minute = $state(23);
 </script>
 
-<FancyInput.Root>
-	<FancyInput.Provider position="outer" class="rounded-r-none focus:z-0" bind:values>
+<FancyInput.Root data-slot="time-input">
+	<FancyInput.Provider position="outer" class="rounded-r-none focus:z-0">
 		<FancyInput.ContentArea class="gap-0.5">
-			<FancyInput.NumberField2 valueName="hour" />
+			<FancyInput.NumberField2
+				class="w-[2ch]"
+				valueName="hour"
+				bind:value={hour}
+				min={0}
+				max={23}
+				stringify={{ fractionDigits: 0, wholeDigits: 2 }}
+				afterMin="wraparound"
+				afterMax="wraparound"
+				nextStrings={[':']}
+			/>
 			:
-			<FancyInput.NumberField2 valueName="minute" />
+			<FancyInput.NumberField2
+				class="w-[2ch]"
+				valueName="minute"
+				bind:value={minute}
+				min={0}
+				max={59}
+				shiftStep={5}
+				stringify={{ fractionDigits: 0, wholeDigits: 2 }}
+				afterMin={(wouldBe) => {
+					minute = wouldBe + 60;
+					hour = hour === 0 ? 23 : hour - 1;
+				}}
+				afterMax={(wouldBe) => {
+					minute = wouldBe - 60;
+					hour = hour === 23 ? 0 : hour + 1;
+				}}
+			/>
 		</FancyInput.ContentArea>
 	</FancyInput.Provider>
 	<FancyInput.Button border="l">

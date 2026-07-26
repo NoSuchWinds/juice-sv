@@ -2,6 +2,7 @@
 	export type FancyInputRootProps = {
 		class?: string;
 		children?: Snippet;
+		'data-slot'?: string;
 	};
 
 	// TODO: doubleclick event is prevented from bubbling
@@ -18,7 +19,11 @@
 	import { cn } from '$lib/utils.js';
 	import type { Snippet } from 'svelte';
 
-	const { class: className, children }: FancyInputRootProps = $props();
+	const {
+		class: className,
+		children,
+		'data-slot': dataSlot = 'fancy-input'
+	}: FancyInputRootProps = $props();
 </script>
 
 <span
@@ -26,6 +31,7 @@
 		'fancy-input-root bg-background text-foreground border-input group inline-flex h-7 rounded-sm border shadow-xs select-none',
 		className
 	)}
+	data-slot={dataSlot}
 	role="group"
 >
 	{@render children?.()}

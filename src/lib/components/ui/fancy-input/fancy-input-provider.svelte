@@ -1,249 +1,115 @@
 <script lang="ts" module>
-	let getSubValueByName: (name: string) => FancyInputSubValue | undefined = (name: string) =>
-		undefined;
-
-	export type FancyInputFieldState = 'display' | 'drag' | 'focus' | 'edit' | 'textedit';
-
-	export class FancyInputSubValueNumerical {
-		subValueType: 'numerical' = 'numerical';
-		order: number;
-		name: string; // for refering to the subvalue
-		value: number; // current value; must have two-way binding
-		min: number;
-		max: number;
-		step: number = 1;
-		shiftStep: number = NaN; // NaN for key to have no effect
-		altStep: number = NaN;
-		afterMin: // what happens when you try to set the value to less than `min`
-			| 'stop' // flush to min
-			| 'wrapAround' // wrap around to the max value  // TODO: broken for shiftStep
-			| ((getSubValueByName: (name: string) => FancyInputSubValue | undefined) => void) = 'stop';
-		afterMax:
-			| 'stop'
-			| 'wrapAround'
-			| ((getSubValueByName: (name: string) => FancyInputSubValue | undefined) => void) = 'stop';
-		stringify: //
-			| {
-					fractionDigits: number; // digits after the decimal place
-					wholeDigits: number; // min # of digits before the decimal place (to pad with leading 0s). 1 for no padding.
-					prefix?: string; // string inserted before the number. Default: ""
-					suffix?: string; // string inserted after the number. Default: ""
-					addPlusOnPositives?: boolean; // "+12.3" instead of "12.3", to match "-12.3". Default: false
-			  }
-			| ((value: number) => string) = {
-			fractionDigits: 0,
-			wholeDigits: 1
-		};
-
-		private _fieldState: FancyInputFieldState = $state('display');
-		get fieldState(): FancyInputFieldState {
-			return this._fieldState;
-		}
-		set fieldState(val: FancyInputFieldState) {
-			this._fieldState = val;
-			// console.log(`update fieldstate of "${this.name}" to "${val}"`);
-		}
-
-		constructor({
-			name,
-			order,
-			value,
-			min,
-			max,
-			step,
-			shiftStep,
-			altStep,
-			afterMin,
-			afterMax,
-			stringify
-		}: {
-			name: string;
-			order: number;
-			value: number;
-			min: number;
-			max: number;
-			step?: number;
-			shiftStep?: number;
-			altStep?: number;
-			afterMin?:
-				| 'stop'
-				| 'wrapAround'
-				| ((getSubValueByName: (name: string) => FancyInputSubValue | undefined) => void);
-			afterMax?:
-				| 'stop'
-				| 'wrapAround'
-				| ((getSubValueByName: (name: string) => FancyInputSubValue | undefined) => void);
-			stringify?:
-				| {
-						fractionDigits: number;
-						wholeDigits: number;
-						prefix?: string;
-						suffix?: string;
-						addPlusOnPositives?: boolean;
-				  }
-				| ((value: number) => string);
-		}) {
-			this.name = name;
-			this.order = order;
-			this.value = $state(value);
-			this.min = min;
-			this.max = max;
-			if (step) this.step = step;
-			if (shiftStep) this.shiftStep = shiftStep;
-			if (altStep) this.altStep = altStep;
-			if (afterMin) this.afterMin = afterMin;
-			if (afterMax) this.afterMax = afterMax;
-			if (stringify) this.stringify = stringify;
-		}
-
-		setValue(value: number) {
-			if (value > this.max) {
-				if (this.afterMax === 'stop') this.value = this.max;
-				else if (this.afterMax === 'wrapAround') this.value = this.min;
-				else this.afterMax(getSubValueByName);
-			} else if (value < this.min) {
-				if (this.afterMin === 'stop') this.value = this.min;
-				else if (this.afterMin === 'wrapAround') this.value = this.max;
-				else this.afterMin(getSubValueByName);
-			} else this.value = value;
-		}
-
-		increment(event: MouseEvent | KeyboardEvent | null, dir: 1 | -1) {
-			let increment = this.step;
-			if (this.shiftStep && event?.shiftKey) increment = this.shiftStep;
-			if (this.altStep && event?.altKey) increment = this.altStep;
-			this.setValue(this.value + increment * dir);
-		}
-
-		get textValue(): string {
-			if (typeof this.stringify === 'object') {
-				let result: string = formatNum(
-					this.value,
-					this.stringify.fractionDigits,
-					this.stringify.wholeDigits
-				);
-				if (this.stringify.addPlusOnPositives && this.value >= 0) result = '+' + result;
-				return (this.stringify.prefix || '') + result + (this.stringify.suffix || '');
-			} else return this.stringify(this.value);
-		}
-	}
-
-	export class FancyInputSubValueOrderedList {
-		subValueType: 'orderedlist' = 'orderedlist';
-		order: number;
-		name: string;
-		value: number;
-		listItems: string[];
-		listAliases: string[][];
-		afterMin: 'stop' | 'wrapAround' | (() => void) = 'stop';
-		afterMax: 'stop' | 'wrapAround' | (() => void) = 'stop';
-		getTextValue: (value: number, listItems: string[]) => string = (
-			value: number,
-			listItems: string[]
-		) => listItems[value];
-
-		constructor({
-			name,
-			order,
-			value,
-			listItems,
-			listAliases,
-			afterMin,
-			afterMax
-		}: {
-			name: string;
-			order: number;
-			value: number;
-			listItems: string[];
-			listAliases?: string[][];
-			afterMin?: 'stop' | 'wrapAround' | (() => void);
-			afterMax?: 'stop' | 'wrapAround' | (() => void);
-		}) {
-			this.name = name;
-			this.order = order;
-			this.value = value;
-			this.listItems = listItems;
-			if (listAliases) this.listAliases = listAliases;
-			else this.listAliases = Array<string[]>(listItems.length).fill([]);
-			if (afterMin) this.afterMin = afterMin;
-			if (afterMax) this.afterMax = afterMax;
-		}
-
-		setValue(value: number) {
-			this.value = value;
-		}
-
-		increment(event: MouseEvent | KeyboardEvent | null, dir: 1 | -1) {
-			this.setValue(this.value + dir);
-		}
-	}
-
-	export type FancyInputSubValue = FancyInputSubValueNumerical;
-	// | FancyInputSubValueOrderedList; //TODO
+	export type FancyInputFieldState =
+		'display' | 'possibledrag' | 'drag' | 'focus' | 'edit' | 'textedit';
 
 	export type FancyInputProviderProps = {
+		position: 'inner' | 'outer';
+		keystrokeTime?: number; // time in ms to wait before resetting the keystroke buffer. Default: 1000
 		class?: string;
 		children: Snippet;
-		position: 'inner' | 'outer';
-		values: FancyInputSubValue[];
 	};
 </script>
 
 <script lang="ts">
-	import { cn, formatNum } from '$lib/utils.js';
-	import { onMount, setContext, type Snippet } from 'svelte';
+	import { cn } from '$lib/utils.js';
+	import { onMount, type Snippet } from 'svelte';
+	import {
+		// setGetNumberFieldByNameContext,
+		setNumberFieldsContext,
+		type NumberFieldContext
+	} from './context.ts';
 
 	let {
-		children,
-		values = $bindable(),
 		position,
-		class: className
+		class: className,
+		children,
+		keystrokeTime = 1000
 	}: FancyInputProviderProps = $props();
-	values.sort((a, b) => a.order - b.order);
+
+	let numberFields: NumberFieldContext[] = $state([]);
+	setNumberFieldsContext(numberFields);
 
 	let bigState: FancyInputFieldState = $state('display');
 	let currentSubValueName: string | null = $state(null);
-	let currentSubValue: FancyInputSubValue | null = $derived.by(() => {
+	let currentSubValue: NumberFieldContext | null = $derived.by(() => {
 		if (currentSubValueName === null) return null;
-		let subValue = getSubValueByName(currentSubValueName);
-		return subValue ? subValue : null;
+		let subValue = numberFields.find((e) => e.name === currentSubValueName);
+		return subValue ?? null;
 	});
-
-	getSubValueByName = (name: string): FancyInputSubValue | undefined => {
-		return values.find((e) => e.name === name);
-	};
 
 	let provider: HTMLSpanElement;
 
-	setContext('subValues', values);
-	setContext('getSubValueByName', getSubValueByName);
+	let keystrokeBuffer: string = '';
+	let lastKeystrokeTime: number = -Infinity;
 
 	$effect(() => {
 		// sync bigState to individual subvalue fieldStates
 		if (bigState === 'display' || currentSubValueName === null) {
-			values.forEach((subValue) => (subValue.fieldState = 'display'));
+			numberFields.forEach((subValue) => (subValue.fieldState = 'display'));
 		} else if (bigState === 'focus') {
-			values.forEach((subValue) => (subValue.fieldState = 'display'));
+			numberFields.forEach((subValue) => (subValue.fieldState = 'display'));
 			if (currentSubValue) currentSubValue.fieldState = 'focus';
 		}
+		keystrokeBuffer = '';
+		lastKeystrokeTime = -Infinity;
 	});
 
+	function nextField(): boolean {
+		if (currentSubValueName === null) return false;
+		let currentIndex = numberFields.findIndex((sv) => sv.name === currentSubValueName);
+		if (currentIndex === -1) return false;
+		if (currentIndex < numberFields.length - 1) {
+			currentSubValueName = numberFields[currentIndex + 1].name;
+			return true;
+		} else return false;
+	}
+	function prevField(): boolean {
+		if (currentSubValueName === null) return false;
+		let currentIndex = numberFields.findIndex((sv) => sv.name === currentSubValueName);
+		if (currentIndex === -1) return false;
+		if (currentIndex > 0) {
+			currentSubValueName = numberFields[currentIndex - 1].name;
+			return true;
+		} else return false;
+	}
+
 	onMount(() => {
+		const numberFieldNames: string[] = [];
+		provider.querySelectorAll('[data-fancy-input-number-field]').forEach((e) => {
+			const name = e.getAttribute('data-value-name');
+			if (!name) {
+				console.warn('FancyInputProvider: Found a FancyInputNumberField without a valueName', e);
+				return;
+			}
+			if (numberFieldNames.includes(name)) {
+				console.warn(
+					`FancyInputProvider: Found a FancyInputNumberField with a duplicate valueName "${name}"`,
+					e
+				);
+				return;
+			}
+			numberFieldNames.push(name);
+		});
+		numberFields.sort(
+			(a, b) => numberFieldNames.indexOf(a.name) - numberFieldNames.indexOf(b.name)
+		);
+
 		document.addEventListener(
-			'mousedown',
+			'click',
 			(e) => {
 				if (provider.contains(e.target as Node)) {
+					if (bigState === 'drag') return;
 					if ((e.target as HTMLElement).closest('[data-fancy-input-field]')) {
-						let fieldElement = (e.target as HTMLElement).closest(
+						const fieldElement = (e.target as HTMLElement).closest(
 							'[data-fancy-input-field]'
 						) as HTMLElement;
-						let valueName = fieldElement.dataset.valueName;
+						const valueName = fieldElement.dataset.valueName;
 						if (valueName) {
 							bigState = 'focus';
 							currentSubValueName = valueName;
 						}
 					}
-					console.log(e.target);
+					// console.log(e.target);
 				} else {
 					bigState = 'display';
 					currentSubValueName = null;
@@ -251,10 +117,43 @@
 			},
 			{ capture: true }
 		);
+		provider.addEventListener('mousedown', (e) => {
+			const fieldElement = (e.target as HTMLElement).closest('[data-fancy-input-field]');
+			const valueName = fieldElement?.getAttribute('data-value-name');
+			const field = numberFields.find((f) => f.name === valueName);
+			if (!fieldElement || !valueName) return;
+			bigState = 'possibledrag';
+			let lastDragPos = { x: e.screenX, y: e.screenY };
+			function moveHandler(e: MouseEvent) {
+				if (Math.abs(e.screenY - lastDragPos.y) > field!.dragDistance) {
+					bigState = 'drag';
+					currentSubValueName = valueName as string;
+					field!.fieldState = 'drag';
+					(e.screenY < lastDragPos.y ? field?.actions.increment : field?.actions.decrement)?.(e);
+					lastDragPos = { x: e.screenX, y: e.screenY };
+				}
+			}
+			window.addEventListener('mousemove', moveHandler);
+			window.addEventListener(
+				'mouseup',
+				(e) => {
+					window.removeEventListener('mousemove', moveHandler);
+				},
+				{ once: true }
+			);
+		});
+		let isShiftTabbing = false;
+		window.addEventListener('keydown', (event) => {
+			if (event.key === 'Tab') isShiftTabbing = event.shiftKey;
+		});
 		provider.addEventListener('focus', (e) => {
 			if (bigState === 'focus') return;
-			bigState = 'focus';
-			currentSubValueName = values[0].name;
+			setTimeout(() => {
+				if (!provider.matches(':focus-visible')) return;
+				bigState = 'focus';
+				if (isShiftTabbing) currentSubValueName = numberFields[numberFields.length - 1].name;
+				else currentSubValueName = numberFields[0].name;
+			}, 0);
 		});
 		provider.addEventListener('blur', (e) => {
 			bigState = 'display';
@@ -263,27 +162,75 @@
 		provider.addEventListener('keydown', (e) => {
 			if (!currentSubValue) return;
 			if (e.key === 'ArrowUp') {
-				currentSubValue.increment(e, +1);
+				currentSubValue.actions.increment(e);
 				e.preventDefault();
-			}
-			if (e.key === 'ArrowDown') {
-				currentSubValue.increment(e, -1);
+			} else if (e.key === 'ArrowDown') {
+				currentSubValue.actions.decrement(e);
 				e.preventDefault();
-			}
-			if (e.key === 'ArrowRight' && bigState === 'focus') {
-				let currentIndex = values.findIndex((sv) => sv.name === currentSubValueName);
-				if (currentIndex < values.length - 1) {
-					// not last
-					currentSubValueName = values[currentIndex + 1].name;
-					e.preventDefault();
+			} else if (e.key === 'ArrowRight' && bigState === 'focus') {
+				if (nextField()) e.preventDefault();
+			} else if (e.key === 'ArrowLeft' && bigState === 'focus') {
+				if (prevField()) e.preventDefault();
+			} else if (e.key === 'Tab' && bigState === 'focus') {
+				if (e.shiftKey) {
+					if (prevField()) e.preventDefault();
+				} else {
+					if (nextField()) e.preventDefault();
 				}
-			}
-			if (e.key === 'ArrowLeft' && bigState === 'focus') {
-				let currentIndex = values.findIndex((sv) => sv.name === currentSubValueName);
-				if (currentIndex > 0) {
-					// not first
-					currentSubValueName = values[currentIndex - 1].name;
-					e.preventDefault();
+			} else if (currentSubValue.fieldType === 'number') {
+				const now = performance.now();
+				if (now - lastKeystrokeTime > keystrokeTime) keystrokeBuffer = '';
+				lastKeystrokeTime = now;
+				currentSubValue.nextStrings.forEach((nextString) => {
+					if (currentSubValue.caseSensitiveNextStrings) {
+						if ((keystrokeBuffer + e.key).endsWith(nextString)) {
+							if (nextField()) e.preventDefault();
+						}
+					} else {
+						if ((keystrokeBuffer + e.key).toLowerCase().endsWith(nextString.toLowerCase())) {
+							if (nextField()) e.preventDefault();
+						}
+					}
+				});
+				if (typeof currentSubValue.stringify === 'object') {
+					let validInputs = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+					if (currentSubValue.stringify.fractionDigits > 0 && !keystrokeBuffer.includes('.'))
+						validInputs.push('.');
+					if (currentSubValue.min < 0 && !keystrokeBuffer.includes('-')) validInputs.push('-');
+					// TODO: invalid input, then valid input <1000ms later (i.e. 7212) doesn't work
+					if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+						if (validInputs.includes(e.key)) {
+							e.preventDefault();
+							keystrokeBuffer += e.key;
+							const newValue = parseFloat(keystrokeBuffer);
+							if (currentSubValue.nextFn(keystrokeBuffer, currentSubValue)) {
+								nextField();
+							} else {
+								if (!isNaN(newValue) && currentSubValue.isValid(newValue)) {
+									currentSubValue.actions.setValue(newValue);
+								}
+								if (
+									!validInputs.some((input) =>
+										currentSubValue.isValid(parseFloat(keystrokeBuffer + input))
+									)
+								) {
+									nextField();
+									// TODO: '01' on TimeInput should do nextField
+								}
+							}
+						}
+					}
+				} else {
+					if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+						e.preventDefault();
+						keystrokeBuffer += e.key;
+						if (currentSubValue.nextFn(keystrokeBuffer, currentSubValue)) {
+							nextField();
+						} else {
+							const newValue = currentSubValue.destringify!(keystrokeBuffer);
+							if (newValue !== null) currentSubValue.actions.setValue(newValue);
+						}
+					}
 				}
 			}
 		});
@@ -291,17 +238,15 @@
 </script>
 
 <span
+	data-fancy-input-provider
 	class={cn(
-		'fancy-input-providder flex flex-row',
+		'fancy-input-provider focus-ring flex flex-row',
 		position === 'outer' ? 'rounded-sm' : '',
 		className
 	)}
 	tabindex="0"
 	role="spinbutton"
 	bind:this={provider}
-	onfocus={() => {
-		values[0].fieldState = 'focus';
-	}}
 >
 	{@render children()}
 </span>

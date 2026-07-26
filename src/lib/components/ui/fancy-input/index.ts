@@ -13,9 +13,9 @@ import NumberField2, {
 	type FancyInputNumberFieldProps as FancyInputNumberFieldProps2
 } from './fancy-input-number-field.svelte';
 import Provider, {
-	FancyInputSubValueNumerical,
-	FancyInputSubValueOrderedList,
-	type FancyInputSubValue,
+	// FancyInputSubValueNumerical,
+	// FancyInputSubValueOrderedList,
+	// type FancyInputSubValue,
 	type FancyInputProviderProps
 } from './fancy-input-provider.svelte';
 
@@ -45,12 +45,12 @@ export {
 	type FancyInputNumberFieldProps2,
 	type FancyInputNumberFieldProps2 as NumberFieldProps2,
 	Provider,
-	FancyInputSubValueNumerical,
-	FancyInputSubValueNumerical as SubValueNumerical,
-	FancyInputSubValueOrderedList,
-	FancyInputSubValueOrderedList as SubValueOrderedList,
-	type FancyInputSubValue,
-	type FancyInputSubValue as SubValue,
+	// FancyInputSubValueNumerical,
+	// FancyInputSubValueNumerical as SubValueNumerical,
+	// FancyInputSubValueOrderedList,
+	// FancyInputSubValueOrderedList as SubValueOrderedList,
+	// type FancyInputSubValue,
+	// type FancyInputSubValue as SubValue,
 	type FancyInputProviderProps,
 	type FancyInputProviderProps as ProviderProps
 };

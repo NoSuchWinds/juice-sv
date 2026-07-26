@@ -9,7 +9,8 @@ export { Checkbox } from './components/ui/checkbox/index.js';
 export { ClockWidget } from './components/ui/clock-widget/index.js';
 export * as Dialog from './components/ui/dialog/index.js';
 export * as DropdownMenu from './components/ui/dropdown-menu/index.js';
-export * as FancyInput from './components/ui/fancy-input/index.js';
+export * as FancyInputOld from './components/ui/fancy-input-old/index.ts';
+export * as FancyInput from './components/ui/fancy-input/index.ts';
 export { Input } from './components/ui/input/index.js';
 export { Label } from './components/ui/label/index.js';
 // MathField
