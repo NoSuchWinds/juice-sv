@@ -27,6 +27,7 @@
 		nextFn?: (keystrokeBuffer: string, context: NumberFieldContext) => boolean; // function that returns true if we should move focus to the next field
 		actions?: NumberFieldActions;
 		class?: string;
+		style?: string;
 	} & (
 		| {
 				stringify?: StringifyOptions;
@@ -84,7 +85,8 @@
 		caseSensitiveNextStrings = false,
 		nextFn = () => false,
 		actions = $bindable(),
-		class: className = ''
+		class: className = '',
+		style = ''
 	}: FancyInputNumberFieldProps = $props();
 
 	function increment(event: MouseEvent | KeyboardEvent | null, dir: 1 | -1) {
@@ -212,6 +214,7 @@
 		fieldState === 'focus' || fieldState === 'edit' ? 'bg-Highlight' : '',
 		className
 	)}
+	{style}
 >
 	<div class={cn('relative h-min leading-none tabular-nums')}>
 		<div>
