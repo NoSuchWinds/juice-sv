@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	export type TimeInputProps = {
-		time: Temporal.PlainTime;
+		value: Temporal.PlainTime;
 		showSeconds?: boolean;
 		show24Hour?: boolean;
 		// hour: number;
@@ -14,7 +14,7 @@
 	import type { NumberFieldActions } from '../fancy-input/fancy-input-number-field.svelte';
 	import Button from '../button/button.svelte';
 
-	let { time = $bindable(), showSeconds = false, show24Hour = true }: TimeInputProps = $props();
+	let { value = $bindable(), showSeconds = false, show24Hour = true }: TimeInputProps = $props();
 
 	let hour = $state(2);
 	let minute = $state(23);
@@ -23,7 +23,7 @@
 <FancyInput.Root data-slot="time-input">
 	<FancyInput.Provider position="outer" class="rounded-r-none focus:z-0">
 		<FancyInput.ContentArea class="gap-0.5">
-			<FancyInput.NumberField2
+			<FancyInput.NumberField
 				class="w-[2ch]"
 				valueName="hour"
 				bind:value={hour}
@@ -35,7 +35,7 @@
 				nextStrings={[':']}
 			/>
 			:
-			<FancyInput.NumberField2
+			<FancyInput.NumberField
 				class="w-[2ch]"
 				valueName="minute"
 				bind:value={minute}
