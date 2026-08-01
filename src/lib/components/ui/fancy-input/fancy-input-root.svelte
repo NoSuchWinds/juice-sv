@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	export type FancyInputRootProps = {
+		size?: 'xs' | 'sm' | 'default' | 'lg';
 		class?: string;
 		children?: Snippet;
 		'data-slot'?: string;
@@ -16,10 +17,24 @@
 </script>
 
 <script lang="ts">
-	import { cn } from '$lib/utils.js';
+	import { cn, buttonish } from '$lib/utils.js';
 	import type { Snippet } from 'svelte';
+	import { type VariantProps, tv } from 'tailwind-variants';
+
+	const fancyInputRootVariants = tv({
+		base: `${buttonish.base}`,
+		variants: {
+			size: {
+				default: `${buttonish.default}`,
+				xs: `${buttonish.xs}`,
+				sm: `${buttonish.sm}`,
+				lg: `${buttonish.lg}`
+			}
+		}
+	});
 
 	const {
+		size = 'default',
 		class: className,
 		children,
 		'data-slot': dataSlot = 'fancy-input'
@@ -28,10 +43,12 @@
 
 <span
 	class={cn(
-		'fancy-input-root bg-background text-foreground border-input group inline-flex h-7 rounded-sm border shadow-xs select-none',
+		fancyInputRootVariants({ size }),
+		'fancy-input-root bg-background text-foreground border-input group inline-flex select-none',
 		className
 	)}
 	data-slot={dataSlot}
+	data-size={size}
 	role="group"
 >
 	{@render children?.()}

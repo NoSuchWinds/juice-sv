@@ -11,6 +11,7 @@
 		Dialog,
 		TableDownloadWidget,
 		Input,
+		Select,
 		SingleSelect,
 		Tooltip,
 		NumberInput,
@@ -19,7 +20,8 @@
 		FancyInput,
 		ClockWidget,
 		TimeInput,
-		RadioGroup
+		RadioGroup,
+		Popover
 	} from '$lib/index.js';
 
 	import { convertLatexToMarkup, convertLatexToMathMl } from 'mathlive';
@@ -478,7 +480,7 @@
 	<section>
 		<h2>TimeInput</h2>
 
-		<TimeInput bind:time={timeWidgetTime} />
+		<TimeInput bind:value={timeWidgetTime} />
 		<br />
 
 		<input type="time" name="" id="" />
@@ -511,6 +513,83 @@
 				<Label for="colm">Colm Tuite</Label>
 			</div>
 		</RadioGroup.Root>
+	</section>
+
+	<section>
+		<h2>Popover</h2>
+		<Popover>
+			<Popover.Trigger>Hello</Popover.Trigger>
+			<Popover.Content>World</Popover.Content>
+		</Popover>
+	</section>
+
+	<section>
+		<h2>Sizes</h2>
+		<div class="flex flex-col gap-2 overflow-x-scroll">
+			{#each ['xs', 'sm', 'default', 'lg'] as const as size}
+				<div class="flex w-max flex-row items-center gap-2">
+					<h3 class="w-16 text-right text-lg font-bold">{size}</h3>
+					<Button {size} variant="secondary">Button</Button>
+					<Button
+						size={size === 'xs'
+							? 'icon-xs'
+							: size === 'sm'
+								? 'icon-sm'
+								: size === 'lg'
+									? 'icon-lg'
+									: 'icon'}
+						variant="secondary">X</Button
+					>
+					<Button {size} variant="outline">Button</Button>
+					<Select.Root type="single">
+						<Select.Trigger {size}>Select</Select.Trigger>
+						<Select.Content>
+							{#each numbers as { label, value, disabled }}
+								<Select.Item {value} {disabled}>{label}</Select.Item>
+							{/each}
+						</Select.Content>
+					</Select.Root>
+					<Input {size} type="text" placeholder="Input" class="w-20" />
+					<TimeInput {size} bind:value={timeWidgetTime} />
+					<ButtonGroup.Root>
+						<Button
+							size={size === 'xs'
+								? 'icon-xs'
+								: size === 'sm'
+									? 'icon-sm'
+									: size === 'lg'
+										? 'icon-lg'
+										: 'icon'}
+							variant="secondary">X</Button
+						>
+						<Button {size} variant="secondary">Button</Button>
+					</ButtonGroup.Root>
+					<ButtonGroup.Root>
+						<Button {size} variant="outline">Group</Button>
+						<Button
+							size={size === 'xs'
+								? 'icon-xs'
+								: size === 'sm'
+									? 'icon-sm'
+									: size === 'lg'
+										? 'icon-lg'
+										: 'icon'}
+							variant="outline">X</Button
+						>
+						<Select.Root type="single">
+							<Select.Trigger {size}>Select</Select.Trigger>
+							<Select.Content>
+								{#each numbers as { label, value, disabled }}
+									<Select.Item {value} {disabled}>{label}</Select.Item>
+								{/each}
+							</Select.Content>
+						</Select.Root>
+						<Input {size} type="text" placeholder="Input" class="w-20" />
+						<TimeInput {size} bind:value={timeWidgetTime} />
+					</ButtonGroup.Root>
+				</div>
+			{/each}
+		</div>
 	</section>
 </div>
 

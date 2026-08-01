@@ -14,6 +14,14 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {
 	ref?: U | null;
 };
 
+export const buttonish = {
+	base: 'rounded-md border text-sm shadow-xs',
+	default: 'h-8 in-data-[slot=button-group]:rounded-md',
+	xs: 'h-6 rounded-[min(var(--radius-md),8px)] text-xs in-data-[slot=button-group]:rounded-md',
+	sm: 'h-7 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md',
+	lg: 'h-10 text-base'
+};
+
 export function clamp(min: number | undefined, n: number, max: number | undefined): number {
 	if (min !== undefined && n < min) return min;
 	if (max !== undefined && n > max) return max;
