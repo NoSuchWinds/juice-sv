@@ -6,11 +6,13 @@ import ButtonStackItem, {
 	type FancyInputButtonStackItemProps
 } from './fancy-input-button-stack-item.svelte';
 import UpDown, { type FancyInputUpDownProps } from './fancy-input-up-down.svelte';
-import NumberField, {
-	type FancyInputNumberFieldProps
+import NumberFieldOld, {
+	type FancyInputNumberFieldProps as FancyInputNumberFieldOldProps
 } from './fancy-input-number-field copy.svelte';
-import NumberField2, {
-	type FancyInputNumberFieldProps as FancyInputNumberFieldProps2
+import NumberField, {
+	type FancyInputNumberFieldProps,
+	type StringifyOptions,
+	type NumberFieldActions
 } from './fancy-input-number-field.svelte';
 import Provider, {
 	// FancyInputSubValueNumerical,
@@ -38,12 +40,12 @@ export {
 	UpDown,
 	type FancyInputUpDownProps,
 	type FancyInputUpDownProps as UpDownProps,
-	NumberField,
-	type FancyInputNumberFieldProps,
-	type FancyInputNumberFieldProps as NumberFieldProps,
-	NumberField2,
-	type FancyInputNumberFieldProps2,
-	type FancyInputNumberFieldProps2 as NumberFieldProps2,
+	NumberFieldOld as NumberField,
+	type FancyInputNumberFieldOldProps as FancyInputNumberFieldProps,
+	type FancyInputNumberFieldOldProps as NumberFieldProps,
+	NumberField as NumberField2,
+	type FancyInputNumberFieldProps as FancyInputNumberFieldProps2,
+	type FancyInputNumberFieldProps as NumberFieldProps2,
 	Provider,
 	// FancyInputSubValueNumerical,
 	// FancyInputSubValueNumerical as SubValueNumerical,
