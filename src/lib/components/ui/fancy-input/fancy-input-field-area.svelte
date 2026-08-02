@@ -240,7 +240,7 @@
 <span
 	data-fancy-input-field-area
 	class={cn(
-		'fancy-input-field-area focus-ring flex flex-row px-1',
+		'fancy-input-field-area focus-ring flex flex-row items-center px-1',
 		position === 'outer' ? 'rounded-sm' : '',
 		className
 	)}
