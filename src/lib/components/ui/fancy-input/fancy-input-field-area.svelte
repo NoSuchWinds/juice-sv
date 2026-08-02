@@ -2,7 +2,7 @@
 	export type FancyInputFieldState =
 		'display' | 'possibledrag' | 'drag' | 'focus' | 'edit' | 'textedit';
 
-	export type FancyInputProviderProps = {
+	export type FancyInputFieldAreaProps = {
 		position: 'inner' | 'outer';
 		keystrokeTime?: number; // time in ms to wait before resetting the keystroke buffer. Default: 1000
 		class?: string;
@@ -24,7 +24,7 @@
 		class: className,
 		children,
 		keystrokeTime = 1000
-	}: FancyInputProviderProps = $props();
+	}: FancyInputFieldAreaProps = $props();
 
 	let numberFields: NumberFieldContext[] = $state([]);
 	setNumberFieldsContext(numberFields);
@@ -37,7 +37,7 @@
 		return subValue ?? null;
 	});
 
-	let provider: HTMLSpanElement;
+	let fieldArea: HTMLSpanElement;
 
 	let keystrokeBuffer: string = '';
 	let lastKeystrokeTime: number = -Infinity;
@@ -75,15 +75,15 @@
 
 	onMount(() => {
 		const numberFieldNames: string[] = [];
-		provider.querySelectorAll('[data-fancy-input-number-field]').forEach((e) => {
+		fieldArea.querySelectorAll('[data-fancy-input-number-field]').forEach((e) => {
 			const name = e.getAttribute('data-value-name');
 			if (!name) {
-				console.warn('FancyInputProvider: Found a FancyInputNumberField without a valueName', e);
+				console.warn('FancyInputFieldArea: Found a FancyInputNumberField without a valueName', e);
 				return;
 			}
 			if (numberFieldNames.includes(name)) {
 				console.warn(
-					`FancyInputProvider: Found a FancyInputNumberField with a duplicate valueName "${name}"`,
+					`FancyInputFieldArea: Found a FancyInputNumberField with a duplicate valueName "${name}"`,
 					e
 				);
 				return;
@@ -97,7 +97,7 @@
 		document.addEventListener(
 			'click',
 			(e) => {
-				if (provider.contains(e.target as Node)) {
+				if (fieldArea.contains(e.target as Node)) {
 					if (bigState === 'drag') return;
 					if ((e.target as HTMLElement).closest('[data-fancy-input-field]')) {
 						const fieldElement = (e.target as HTMLElement).closest(
@@ -117,7 +117,7 @@
 			},
 			{ capture: true }
 		);
-		provider.addEventListener('mousedown', (e) => {
+		fieldArea.addEventListener('mousedown', (e) => {
 			const fieldElement = (e.target as HTMLElement).closest('[data-fancy-input-field]');
 			const valueName = fieldElement?.getAttribute('data-value-name');
 			const field = numberFields.find((f) => f.name === valueName);
@@ -146,20 +146,20 @@
 		window.addEventListener('keydown', (event) => {
 			if (event.key === 'Tab') isShiftTabbing = event.shiftKey;
 		});
-		provider.addEventListener('focus', (e) => {
+		fieldArea.addEventListener('focus', (e) => {
 			if (bigState === 'focus') return;
 			setTimeout(() => {
-				if (!provider.matches(':focus-visible')) return;
+				if (!fieldArea.matches(':focus-visible')) return;
 				bigState = 'focus';
 				if (isShiftTabbing) currentSubValueName = numberFields[numberFields.length - 1].name;
 				else currentSubValueName = numberFields[0].name;
 			}, 0);
 		});
-		provider.addEventListener('blur', (e) => {
+		fieldArea.addEventListener('blur', (e) => {
 			bigState = 'display';
 			currentSubValueName = null;
 		});
-		provider.addEventListener('keydown', (e) => {
+		fieldArea.addEventListener('keydown', (e) => {
 			if (!currentSubValue) return;
 			if (e.key === 'ArrowUp') {
 				currentSubValue.actions.increment(e);
@@ -238,15 +238,15 @@
 </script>
 
 <span
-	data-fancy-input-provider
+	data-fancy-input-field-area
 	class={cn(
-		'fancy-input-provider focus-ring flex flex-row',
+		'fancy-input-field-area focus-ring flex flex-row',
 		position === 'outer' ? 'rounded-sm' : '',
 		className
 	)}
 	tabindex="0"
 	role="spinbutton"
-	bind:this={provider}
+	bind:this={fieldArea}
 >
 	{@render children()}
 </span>

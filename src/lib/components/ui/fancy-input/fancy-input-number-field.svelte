@@ -63,7 +63,7 @@
 		getNumberFieldsContext,
 		type NumberFieldContext
 	} from './context.ts';
-	import type { FancyInputFieldState } from './fancy-input-provider.svelte';
+	import type { FancyInputFieldState } from './fancy-input-field-area.svelte';
 	import { onMount } from 'svelte';
 
 	let {

@@ -1,3 +1,4 @@
+<!-- Deprecated. Use Fields directly inside FieldArea. -->
 <script lang="ts" module>
 	export type FancyInputContentAreaProps = {
 		class?: string;

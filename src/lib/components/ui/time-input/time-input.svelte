@@ -27,39 +27,39 @@
 </script>
 
 <FancyInput.Root data-slot="time-input" {size}>
-	<FancyInput.Provider position="outer" class="rounded-r-none focus:z-0">
-		<FancyInput.ContentArea class="gap-0.5">
-			<FancyInput.NumberField
-				class="w-[2ch]"
-				valueName="hour"
-				bind:value={hour}
-				min={0}
-				max={23}
-				stringify={{ fractionDigits: 0, wholeDigits: 2 }}
-				afterMin="wraparound"
-				afterMax="wraparound"
-				nextStrings={[':']}
-			/>
-			:
-			<FancyInput.NumberField
-				class="w-[2ch]"
-				valueName="minute"
-				bind:value={minute}
-				min={0}
-				max={59}
-				shiftStep={5}
-				stringify={{ fractionDigits: 0, wholeDigits: 2 }}
-				afterMin={(wouldBe) => {
-					minute = wouldBe + 60;
-					hour = hour === 0 ? 23 : hour - 1;
-				}}
-				afterMax={(wouldBe) => {
-					minute = wouldBe - 60;
-					hour = hour === 23 ? 0 : hour + 1;
-				}}
-			/>
-		</FancyInput.ContentArea>
-	</FancyInput.Provider>
+	<FancyInput.FieldArea position="outer" class="gap-0.5 rounded-r-none focus:z-0">
+		<!-- <FancyInput.ContentArea class="gap-0.5"> -->
+		<FancyInput.NumberField
+			class="w-[2ch]"
+			valueName="hour"
+			bind:value={hour}
+			min={0}
+			max={23}
+			stringify={{ fractionDigits: 0, wholeDigits: 2 }}
+			afterMin="wraparound"
+			afterMax="wraparound"
+			nextStrings={[':']}
+		/>
+		:
+		<FancyInput.NumberField
+			class="w-[2ch]"
+			valueName="minute"
+			bind:value={minute}
+			min={0}
+			max={59}
+			shiftStep={5}
+			stringify={{ fractionDigits: 0, wholeDigits: 2 }}
+			afterMin={(wouldBe) => {
+				minute = wouldBe + 60;
+				hour = hour === 0 ? 23 : hour - 1;
+			}}
+			afterMax={(wouldBe) => {
+				minute = wouldBe - 60;
+				hour = hour === 23 ? 0 : hour + 1;
+			}}
+		/>
+		<!-- </FancyInput.ContentArea> -->
+	</FancyInput.FieldArea>
 	<FancyInput.Button border="l">
 		<Clock size={14} />
 	</FancyInput.Button>
