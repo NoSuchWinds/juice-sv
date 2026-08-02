@@ -22,7 +22,7 @@
 	import { type VariantProps, tv } from 'tailwind-variants';
 
 	const fancyInputRootVariants = tv({
-		base: `${buttonish.base}`,
+		base: `border-none ${buttonish.base}`,
 		variants: {
 			size: {
 				default: `${buttonish.default}`,
@@ -44,7 +44,9 @@
 <span
 	class={cn(
 		fancyInputRootVariants({ size }),
-		'fancy-input-root bg-background text-foreground border-input group inline-flex select-none',
+		'fancy-input-root bg-background text-foreground group inline-flex select-none',
+		'**:focus-visible:z-10 [&>[data-fancy-input-slot]~[data-fancy-input-slot]:not([aria-hidden=true])]:-ml-px',
+		'[&>[data-fancy-input-slot]]:rounded-md [&>[data-fancy-input-slot]:has(~[data-fancy-input-slot])]:rounded-r-none [&>[data-fancy-input-slot]~[data-fancy-input-slot]]:rounded-l-none',
 		className
 	)}
 	data-fancy-input-root
