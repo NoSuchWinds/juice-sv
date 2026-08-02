@@ -459,22 +459,22 @@
 	<section>
 		<h2>FancyInput</h2>
 
-		<FancyInput.Root>
-			<!-- <FancyInput.Button border="r" ariaHide={true}>Hi</FancyInput.Button> -->
+		<!-- <FancyInput.Root>
+			<FancyInput.Button border="r" ariaHide={true}>Hi</FancyInput.Button>
 			<FancyInput.ContentArea class="gap-0.5">
 				<FancyInput.NumberField value={10} min={0} max={24} wholeDigits={2} />
 				:
 				<FancyInput.NumberField value={28} min={0} max={60} wholeDigits={2} />
 			</FancyInput.ContentArea>
 			<FancyInput.UpDown border="l" />
-			<!-- <FancyInput.Button
+			<FancyInput.Button
         border="l"
         ariaHide={false}
         class="bg-destructive hover:bg-destructive/75 text-white"
       >
         <Trash2 size={16} />
-      </FancyInput.Button> -->
-		</FancyInput.Root>
+      </FancyInput.Button>
+		</FancyInput.Root> -->
 	</section>
 
 	<section>
