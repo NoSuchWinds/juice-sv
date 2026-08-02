@@ -14,12 +14,12 @@ import NumberField, {
 	type StringifyOptions,
 	type NumberFieldActions
 } from './fancy-input-number-field.svelte';
-import Provider, {
+import FieldArea, {
 	// FancyInputSubValueNumerical,
 	// FancyInputSubValueOrderedList,
 	// type FancyInputSubValue,
-	type FancyInputProviderProps
-} from './fancy-input-provider.svelte';
+	type FancyInputFieldAreaProps
+} from './fancy-input-field-area.svelte';
 
 export {
 	Root,
@@ -46,13 +46,13 @@ export {
 	NumberField,
 	type FancyInputNumberFieldProps,
 	type FancyInputNumberFieldProps as NumberFieldProps,
-	Provider,
+	FieldArea,
 	// FancyInputSubValueNumerical,
 	// FancyInputSubValueNumerical as SubValueNumerical,
 	// FancyInputSubValueOrderedList,
 	// FancyInputSubValueOrderedList as SubValueOrderedList,
 	// type FancyInputSubValue,
 	// type FancyInputSubValue as SubValue,
-	type FancyInputProviderProps,
-	type FancyInputProviderProps as ProviderProps
+	type FancyInputFieldAreaProps,
+	type FancyInputFieldAreaProps as FieldAreaProps
 };

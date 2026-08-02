@@ -4,7 +4,7 @@ import {
 	type FancyInputNumberFieldProps,
 	type StringifyOptions
 } from './fancy-input-number-field.svelte';
-import { type FancyInputFieldState } from './fancy-input-provider.svelte';
+import { type FancyInputFieldState } from './fancy-input-field-area.svelte';
 
 export type NumberFieldContext = {
 	fieldType: 'number';
