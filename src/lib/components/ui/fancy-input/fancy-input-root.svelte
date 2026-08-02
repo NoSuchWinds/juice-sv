@@ -47,8 +47,10 @@
 		'fancy-input-root bg-background text-foreground border-input group inline-flex select-none',
 		className
 	)}
+	data-fancy-input-root
 	data-slot={dataSlot}
 	data-size={size}
+	data-fancy-input-size={size}
 	role="group"
 >
 	{@render children?.()}
