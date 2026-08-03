@@ -60,7 +60,7 @@
 		/>
 		<!-- </FancyInput.ContentArea> -->
 	</FancyInput.FieldArea>
-	<FancyInput.IconButton border="l">
+	<FancyInput.Button shape="icon" border="l">
 		<Clock size={14} />
-	</FancyInput.IconButton>
+	</FancyInput.Button>
 </FancyInput.Root>

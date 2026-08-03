@@ -1,7 +1,6 @@
 import Root, { type FancyInputRootProps } from './fancy-input-root.svelte';
 import ContentArea, { type FancyInputContentAreaProps } from './fancy-input-content-area.svelte';
 import Button, { type FancyInputButtonProps } from './fancy-input-button.svelte';
-import IconButton, { type FancyInputIconButtonProps } from './fancy-input-icon-button.svelte';
 import ButtonStack, { type FancyInputButtonStackProps } from './fancy-input-button-stack.svelte';
 import ButtonStackItem, {
 	type FancyInputButtonStackItemProps
@@ -32,9 +31,6 @@ export {
 	Button,
 	type FancyInputButtonProps,
 	type FancyInputButtonProps as ButtonProps,
-	IconButton,
-	type FancyInputIconButtonProps,
-	type FancyInputIconButtonProps as IconButtonProps,
 	ButtonStack,
 	type FancyInputButtonStackProps,
 	type FancyInputButtonStackProps as ButtonStackProps,
