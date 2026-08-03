@@ -525,7 +525,7 @@
 
 	<section>
 		<h2>Sizes</h2>
-		<div class="flex flex-col gap-2 overflow-x-scroll">
+		<div class="flex flex-col gap-2">
 			{#each ['xs', 'sm', 'default', 'lg'] as const as size}
 				<div class="flex w-max flex-row items-center gap-2">
 					<h3 class="w-16 text-right text-lg font-bold">{size}</h3>
@@ -538,7 +538,7 @@
 								: size === 'lg'
 									? 'icon-lg'
 									: 'icon'}
-						variant="secondary">X</Button
+						variant="secondary"><Trash2 /></Button
 					>
 					<Button {size} variant="outline">Button</Button>
 					<Select.Root type="single">
@@ -560,7 +560,7 @@
 									: size === 'lg'
 										? 'icon-lg'
 										: 'icon'}
-							variant="secondary">X</Button
+							variant="secondary"><Trash2 /></Button
 						>
 						<Button {size} variant="secondary">Button</Button>
 					</ButtonGroup.Root>
@@ -574,7 +574,7 @@
 									: size === 'lg'
 										? 'icon-lg'
 										: 'icon'}
-							variant="outline">X</Button
+							variant="outline"><Trash2 /></Button
 						>
 						<Select.Root type="single">
 							<Select.Trigger {size}>Select</Select.Trigger>
@@ -590,6 +590,16 @@
 				</div>
 			{/each}
 		</div>
+	</section>
+
+	<section>
+		<h2>FancyInput in ButtonGroup</h2>
+
+		<ButtonGroup.Root>
+			<TimeInput value={timeWidgetTime} />
+			<TimeInput value={timeWidgetTime} />
+			<TimeInput value={timeWidgetTime} />
+		</ButtonGroup.Root>
 	</section>
 </div>
 

@@ -17,8 +17,8 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {
 export const buttonish = {
 	base: 'rounded-md border text-sm shadow-xs',
 	default: 'h-8 in-data-[slot=button-group]:rounded-md',
-	xs: 'h-6 rounded-[min(var(--radius-md),8px)] text-xs in-data-[slot=button-group]:rounded-md',
-	sm: 'h-7 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md',
+	xs: 'h-6 text-xs in-data-[slot=button-group]:rounded-md',
+	sm: 'h-7 in-data-[slot=button-group]:rounded-md',
 	lg: 'h-10 text-base'
 };
 
