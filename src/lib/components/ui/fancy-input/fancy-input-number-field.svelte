@@ -40,8 +40,8 @@
 	);
 
 	export type StringifyOptions = {
-		fractionDigits: number; // digits after the decimal place
-		wholeDigits: number; // min # of digits before the decimal place (to pad with leading 0s). 1 for no padding.
+		fractionDigits?: number; // digits after the decimal place
+		wholeDigits?: number; // min # of digits before the decimal place (to pad with leading 0s). 1 for no padding.
 		prefix?: string; // string inserted before the number. Default: ""
 		suffix?: string; // string inserted after the number. Default: ""
 		addPlusOnPositives?: boolean; // "+12.3" instead of "12.3", to match "-12.3". Default: false
@@ -126,7 +126,11 @@
 
 	let stringValue: string = $derived.by(() => {
 		if (typeof stringify === 'object') {
-			let result: string = formatNum(value, stringify.fractionDigits, stringify.wholeDigits);
+			let result: string = formatNum(
+				value,
+				stringify.fractionDigits ?? 0,
+				stringify.wholeDigits ?? 1
+			);
 			if (stringify.addPlusOnPositives && value >= 0) result = '+' + result;
 			result = (stringify.prefix || '') + result + (stringify.suffix || '');
 			return result;

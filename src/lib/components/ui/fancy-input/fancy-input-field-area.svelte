@@ -194,7 +194,11 @@
 				});
 				if (typeof currentSubValue.stringify === 'object') {
 					let validInputs = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
-					if (currentSubValue.stringify.fractionDigits > 0 && !keystrokeBuffer.includes('.'))
+					if (
+						(currentSubValue.stringify.fractionDigits === undefined ||
+							currentSubValue.stringify.fractionDigits > 0) &&
+						!keystrokeBuffer.includes('.')
+					)
 						validInputs.push('.');
 					if (currentSubValue.min < 0 && !keystrokeBuffer.includes('-')) validInputs.push('-');
 					// TODO: invalid input, then valid input <1000ms later (i.e. 7212) doesn't work
