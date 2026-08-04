@@ -9,7 +9,7 @@
 	};
 
 	export const fancyInputButtonVariants = tv({
-		base: 'fancy-input-item border-input bg-secondary text-secondary-foreground hover:bg-secondary-hover focus-ring flex cursor-pointer items-center border px-1',
+		base: `focus-ring flex cursor-pointer items-center px-1 ${fancyInputItemVariants({ bg: 'grey', doHover: true })}`,
 		variants: {
 			shape: {
 				default: '',
@@ -21,6 +21,7 @@
 
 <script lang="ts">
 	import { cn } from '$lib/utils.js';
+	import { fancyInputItemVariants } from './index.ts';
 	import type { Snippet } from 'svelte';
 	import type { MouseEventHandler } from 'svelte/elements';
 	import { tv } from 'tailwind-variants';
