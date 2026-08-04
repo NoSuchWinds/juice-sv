@@ -243,9 +243,8 @@
 
 <span
 	data-fancy-input-field-area
-	data-fancy-input-slot="field-area"
 	class={cn(
-		'fancy-input-field-area border-input focus-ring flex flex-row items-center border px-1 in-data-[fancy-input-size=default]:px-2 in-data-[fancy-input-size=lg]:px-3',
+		'fancy-input-field-area fancy-input-item border-input focus-ring flex flex-row items-center border px-1 in-data-[fancy-input-size=default]:px-2 in-data-[fancy-input-size=lg]:px-3',
 		className
 	)}
 	tabindex="0"

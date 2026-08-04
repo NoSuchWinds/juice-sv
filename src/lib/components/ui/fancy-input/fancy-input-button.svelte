@@ -9,7 +9,7 @@
 	};
 
 	export const fancyInputButtonVariants = tv({
-		base: 'border-input bg-secondary text-secondary-foreground hover:bg-secondary-hover focus-ring flex cursor-pointer items-center border px-1',
+		base: 'fancy-input-item border-input bg-secondary text-secondary-foreground hover:bg-secondary-hover focus-ring flex cursor-pointer items-center border px-1',
 		variants: {
 			shape: {
 				default: '',
@@ -51,7 +51,6 @@
 	</div>
 {:else}
 	<button
-		data-fancy-input-slot="button"
 		class={cn(
 			fancyInputButtonVariants({ shape }),
 			// 'group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',

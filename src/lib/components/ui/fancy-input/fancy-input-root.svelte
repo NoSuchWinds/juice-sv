@@ -45,8 +45,8 @@
 	class={cn(
 		fancyInputRootVariants({ size }),
 		'fancy-input-root bg-background text-foreground group inline-flex select-none',
-		'**:focus-visible:z-10 [&>[data-fancy-input-slot]~[data-fancy-input-slot]:not([aria-hidden=true])]:border-l-0',
-		'[&>[data-fancy-input-slot]]:rounded-md [&>[data-fancy-input-slot]:has(~[data-fancy-input-slot])]:rounded-r-none [&>[data-fancy-input-slot]~[data-fancy-input-slot]]:rounded-l-none',
+		'**:focus-visible:z-10 [&>.fancy-input-item~.fancy-input-item:not([aria-hidden=true])]:border-l-0',
+		'[&>.fancy-input-item]:rounded-md [&>.fancy-input-item:has(~.fancy-input-item)]:rounded-r-none [&>.fancy-input-item~.fancy-input-item]:rounded-l-none',
 		className
 	)}
 	data-fancy-input-root
