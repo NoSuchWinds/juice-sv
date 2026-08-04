@@ -5,7 +5,7 @@
 		children?: Snippet;
 		border?: '' | 'r' | 'l' | 'rl';
 		onclick?: MouseEventHandler<HTMLElement>;
-		ariaHide?: boolean;
+		'aria-hidden'?: boolean;
 	};
 
 	export const fancyInputButtonVariants = tv({
@@ -31,7 +31,7 @@
 		children,
 		border = '',
 		onclick,
-		ariaHide = false
+		'aria-hidden': ariaHide = false
 	}: FancyInputButtonProps = $props();
 </script>
 
