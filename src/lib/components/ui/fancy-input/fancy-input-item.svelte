@@ -2,6 +2,8 @@
 	export type FancyInputItemProps = {
 		class?: string;
 		children: Snippet;
+		bg?: VariantProps<typeof fancyInputItemVariants>['bg'];
+		doHover?: VariantProps<typeof fancyInputItemVariants>['doHover'];
 	};
 
 	export const fancyInputItemVariants = tv({
@@ -34,17 +36,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils.js';
-	import { tv } from 'tailwind-variants';
+	import { tv, type VariantProps } from 'tailwind-variants';
 
-	const { class: className, children }: FancyInputItemProps = $props();
+	const { class: className, children, bg, doHover }: FancyInputItemProps = $props();
 </script>
 
-<span
-	class={cn(
-		fancyInputItemVariants({ bg: 'grey', doHover: true }),
-		'focus-ring flex cursor-pointer items-center px-1',
-		className
-	)}
->
+<span class={cn(fancyInputItemVariants({ bg, doHover }), className)}>
 	{@render children?.()}
 </span>
