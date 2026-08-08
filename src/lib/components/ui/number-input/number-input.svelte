@@ -5,294 +5,62 @@
 		min: number;
 		max: number;
 		step?: number;
-		altstep?: number;
-		shiftstep?: number;
-		precision?: number;
-		defaultValue?: number;
-		hideTooltip?: boolean;
-		dragDistance?: number;
-		suffix?: string;
-		positivePlusPrefix?: boolean;
-		class?: string;
-		extraButton?: Snippet;
-		extraButtonOnclick?: MouseEventHandler<HTMLButtonElement>;
-		extraButtonClass?: string;
+		altStep?: number;
+		shiftStep?: number;
+		stringify?: FancyInput.StringifyOptions;
 	};
 </script>
 
 <script lang="ts">
-	// import "$lib/app.css";
-	import { onMount, type Snippet } from 'svelte';
-	// import Tooltip from '$lib/components/Tooltip.svelte';
-	import { Tooltip } from '$lib/index.js';
-	import { clamp, cn, padZeroesRight } from '$lib/utils.js';
-	import { resolveRoute } from '$app/paths';
-	import type { MouseEventHandler } from 'svelte/elements';
+	import { FancyInput } from '$lib/index.js';
 
 	let {
 		value = $bindable(),
-		editable = $bindable(true),
+		editable = true,
 		min,
 		max,
 		step = 1,
-		altstep = NaN,
-		shiftstep = NaN,
-		precision = 0.01,
-		defaultValue,
-		hideTooltip = true,
-		dragDistance = 12,
-		suffix = '',
-		positivePlusPrefix = false,
-		class: className = '',
-		extraButton,
-		extraButtonOnclick,
-		extraButtonClass
+		altStep = NaN,
+		shiftStep = NaN,
+		stringify = {
+			fractionDigits: 0,
+			wholeDigits: 1,
+			prefix: '',
+			suffix: '',
+			addPlusOnPositives: false
+		}
 	}: NumberInputProps = $props();
 
-	let entryMode = $state(false);
-
-	// TODO: with widget focused, press Enter, RightArrow, Enter
-	// TODO: tabbing through; shouldn't have to press Enter for edit mode
-	// TODO: edit mode should never be enabled if widget isn't focused (2 can be edited at once)
-	// TODO: doubleclick event is prevented from bubbling
-	// TODO: widget is 26px high; should be 24
-	// TODO: when label is clicked, widget should be focused
-	// TODO: ~~make one that can deal with powers as well as decimals~~
-	// TODO: fix: shift + up/down highlights text
-	// TODO: implement read-only mode
-	// TODO: implement better-than-floating-point precision
-	// TODO: customizably multiple fields to allow for input of, say, time
-	// TODO: precision=0 causes page to hang
-
-	let widgetEl: HTMLElement | null = null;
-	let display: HTMLElement | null = null;
-	let displayBox: HTMLElement | null = null;
-	let entry: HTMLElement | null = null;
-	let entryBox: HTMLElement | null = null;
-
-	const minStep = $derived(
-		Math.min(
-			isNaN(step) ? Infinity : step,
-			isNaN(altstep) ? Infinity : altstep,
-			isNaN(shiftstep) ? Infinity : shiftstep
-		)
-	);
-	const roundingPower = $derived(Math.min(Math.floor(Math.log10(precision)), 0) * -1);
-	let niceValue = $derived(formatVaue(value));
-
-	function formatVaue(value: number): string {
-		return (
-			(positivePlusPrefix && value >= 0 ? '+' : '') + padZeroesRight(value, roundingPower) + suffix
+	let maxWidth: number = $derived.by(() => {
+		const wholeDigits = Math.max(
+			stringify.wholeDigits ?? 1,
+			Math.floor(Math.log10(Math.abs(max))) + 1
 		);
-	}
-
-	// $inspect(value, niceValue);
-
-	function increment(event: MouseEvent | KeyboardEvent, dir: 1 | -1) {
-		let increment = step;
-		if (shiftstep && event.shiftKey) increment = shiftstep;
-		if (altstep && event.altKey) increment = altstep;
-		setValue(value + increment * dir);
-	}
-
-	function setValue(val: number) {
-		const preValue = clamp(min, val, max);
-		value = Math.round(preValue * 10 ** roundingPower) / 10 ** roundingPower;
-	}
-
-	// const tooltipValues = [];
-	// if (altstep) tooltipValues.push('Hold <code>alt</code> for finer adjustment');
-	// if (shiftstep) tooltipValues.push('Hold <code>shift</code> for coarser adjustment');
-	// const tooltipHTML = tooltipValues.join('<br>');
-
-	const tooltipHTML = $derived(
-		[
-			altstep ?? 'Hold <code>alt</code> for finer adjustment',
-			shiftstep ?? 'Hold <code>shift</code> for coarser adjustment'
-		].join('<br>')
-	);
-
-	const minWidth = $derived(
-		Math.max(...[min, min + precision, max, max - precision].map((v) => formatVaue(v).length)) + 0
-	);
-
-	let lastDragPos: MouseEvent | null = null;
-	onMount(() => {
-		if (defaultValue !== undefined) {
-			displayBox?.addEventListener('dblclick', () => {
-				setValue(defaultValue);
-			});
-		}
-		widgetEl?.addEventListener('mousedown', (e) => {
-			lastDragPos = e;
-			window.addEventListener(
-				'mouseup',
-				(e) => {
-					lastDragPos = null;
-				},
-				{ once: true }
-			);
-		});
-		window.addEventListener('mousemove', (e) => {
-			if (lastDragPos && Math.abs(e.clientY - lastDragPos?.clientY) > dragDistance) {
-				increment(e, sign(lastDragPos.clientY - e.clientY));
-				lastDragPos = e;
-			}
-		});
-
-		// let keyboardEntryVal: string | null = null;
-		// displayBox?.addEventListener('click', beginKeyboardEntry);
-		// widgetEl?.addEventListener('keydown', (e) => {
-		// 	if (e.code === 'Enter' && keyboardEntryVal === null) {
-		// 		e.stopPropagation();
-		// 		beginKeyboardEntry();
-		// 	}
-		// });
-		// function beginKeyboardEntry(e?: Event) {
-		// 	if (!entry || !entryBox) return;
-		// 	e?.stopPropagation();
-		// 	entry.innerText = niceValue.toString();
-		// 	entryBox.style.display = 'block';
-		// 	window.addEventListener('click', cancelKeyboardEntry);
-		// 	displayBox?.addEventListener('blur', cancelKeyboardEntry);
-		// 	window.addEventListener('keydown', handleKeyboardEntry);
-		// 	keyboardEntryVal = '';
-		// }
-		// function handleKeyboardEntry(e: KeyboardEvent) {
-		// 	if (!entry || !entryBox || keyboardEntryVal === null) return;
-		// 	if (e.code === 'Escape') return cancelKeyboardEntry();
-		// 	if (e.code.slice(0, 5) === 'Digit' || e.code === 'Period' || e.code === 'Minus')
-		// 		keyboardEntryVal += e.key;
-		// 	if (e.code === 'Backspace') keyboardEntryVal = keyboardEntryVal.slice(0, -1);
-		// 	entry.innerText = keyboardEntryVal;
-		// 	if (e.code === 'Enter') confirmKeyboardEntry();
-		// }
-		// function confirmKeyboardEntry() {
-		// 	if (!entry || !entryBox) return;
-		// 	if (keyboardEntryVal === null) return cancelKeyboardEntry();
-		// 	setValue(parseFloat(keyboardEntryVal));
-		// 	cancelKeyboardEntry();
-		// }
-		// function cancelKeyboardEntry() {
-		// 	if (!entry || !entryBox) return;
-		// 	entryBox.style.display = '';
-		// 	window.removeEventListener('click', cancelKeyboardEntry);
-		// 	displayBox?.removeEventListener('blur', cancelKeyboardEntry);
-		// 	window.removeEventListener('keydown', handleKeyboardEntry);
-		// 	keyboardEntryVal = null;
-		// }
-		$effect(() => {
-			if (!editable) {
-				// cancelKeyboardEntry();
-				lastDragPos = null;
-			}
-		});
+		const decimalPoint = (stringify.fractionDigits ?? 0) > 0 ? 1 : 0;
+		const fractionDigits = stringify.fractionDigits ?? 0;
+		const prefixLength = stringify.prefix?.length ?? 0;
+		const suffixLength = stringify.suffix?.length ?? 0;
+		return wholeDigits + decimalPoint + fractionDigits + prefixLength + suffixLength;
 	});
 
-	function sign(x: number): 1 | -1 {
-		if (x < 0) return -1;
-		return 1;
-	}
+	let actions: FancyInput.NumberFieldActions | undefined = $state();
 </script>
 
-{#snippet widget()}
-	<span
-		bind:this={widgetEl}
-		class={cn(
-			'parent border-input inline-flex overflow-clip rounded-sm border',
-			editable ? 'shadow-xs' : 'read-only cursor-not-allowed',
-			className
-		)}
-		onkeydown={(e) => {
-			if (e.key === 'ArrowUp') {
-				e.preventDefault();
-				increment(e, 1);
-			}
-			if (e.key === 'ArrowDown') {
-				e.preventDefault();
-				increment(e, -1);
-			}
-		}}
-		role="spinbutton"
-		aria-valuemin={min}
-		aria-valuemax={max}
-		aria-valuenow={value}
-		tabindex="0"
-	>
-		<div
-			bind:this={displayBox}
-			class="relative flex grow items-center justify-end font-mono select-none {editable
-				? 'bg-background text-foreground'
-				: 'bg-secondary text-secondary-foreground opacity-50'}"
-			style="--min-width:{minWidth}ch"
-		>
-			<div bind:this={display} class="display mx-1 text-right">
-				{niceValue}
-			</div>
-			<div bind:this={entryBox} class="entry-box bg-background absolute top-0 hidden">
-				<input type="number" bind:this={entry} class="entry m-1" />
-			</div>
-		</div>
-		<div class="spinner border-l-input grid grid-rows-2 border-l">
-			<div
-				onclick={(e) => increment(e, 1)}
-				onkeydown={(e) => e.preventDefault()}
-				aria-hidden="true"
-				class="bg-secondary text-secondary-foreground flex cursor-default place-items-end text-[.5rem]
-				{editable ? 'hover:bg-secondary-hover' : 'opacity-50'} px-1 transition-all select-none"
-			>
-				▲
-			</div>
-			<div
-				onclick={(e) => increment(e, -1)}
-				onkeydown={(e) => e.preventDefault()}
-				aria-hidden="true"
-				class="bg-secondary text-secondary-foreground flex cursor-default place-items-start text-[.5rem]
-				{editable ? 'hover:bg-secondary-hover' : 'opacity-50'} px-1 transition-all select-none"
-			>
-				▼
-			</div>
-		</div>
-		{#if extraButton}
-			<button
-				class={cn(
-					'extra-button bg-secondary hover:bg-secondary-hover text-secondary-foreground border-l-input cursor-pointer border-l px-0.5 transition-all',
-					extraButtonClass
-				)}
-				onclick={extraButtonOnclick}
-			>
-				{@render extraButton()}
-			</button>
-		{/if}
-	</span>
-{/snippet}
-
-{#if tooltipHTML && !hideTooltip}
-	<Tooltip.Root>
-		<Tooltip.Trigger>
-			{@render widget()}
-		</Tooltip.Trigger>
-		<Tooltip.Content>
-			{@html tooltipHTML}
-		</Tooltip.Content>
-	</Tooltip.Root>
-{:else}
-	{@render widget()}
-{/if}
-
-<style>
-	.display {
-		min-width: var(--min-width);
-	}
-
-	.entry-box {
-		width: var(--min-width);
-		width: 100%;
-	}
-
-	.entry {
-		background-color: Highlight;
-		line-height: 1;
-		/* width: 100%; */
-	}
-</style>
+<FancyInput.Root data-slot="number-input" size="sm">
+	<FancyInput.FieldArea position="outer" class="gap-0.5 rounded-r-none focus:z-0">
+		<FancyInput.NumberField
+			class="justify-end"
+			style={`width: ${maxWidth}ch;`}
+			valueName="value"
+			bind:value
+			{min}
+			{max}
+			{step}
+			{altStep}
+			{shiftStep}
+			{stringify}
+			bind:actions
+		/>
+	</FancyInput.FieldArea>
+	<FancyInput.UpDown {actions} />
+</FancyInput.Root>

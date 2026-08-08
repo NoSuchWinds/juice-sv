@@ -15,6 +15,7 @@
 		SingleSelect,
 		Tooltip,
 		NumberInput,
+		NumberInputOld,
 		// MathField,
 		// MathNumberSwitch,
 		FancyInput,
@@ -400,10 +401,10 @@
 	</section>
 
 	<section>
-		<h2>NumberInput</h2>
+		<h2>NumberInputOld</h2>
 
 		<div class="flex flex-col items-start gap-1">
-			<NumberInput
+			<NumberInputOld
 				min={0}
 				value={25}
 				max={100}
@@ -412,6 +413,22 @@
 				shiftstep={10}
 				precision={0.01}
 				hideTooltip={true}
+			/>
+		</div>
+	</section>
+
+	<section>
+		<h2>NumberInput</h2>
+
+		<div class="flex flex-col items-start gap-1">
+			<NumberInput
+				min={0}
+				value={25}
+				max={200}
+				step={1}
+				altStep={0.1}
+				shiftStep={10}
+				stringify={{ fractionDigits: 2 }}
 			/>
 		</div>
 	</section>

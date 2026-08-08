@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Tooltip, NumberInput, FancyInput } from '$lib/index.js';
+	import { Tooltip, NumberInputOld, FancyInput } from '$lib/index.js';
 	import { MathField } from '$lib/components/ui/math-field/index.js';
 	import { Hash, Radical, Pencil } from '@lucide/svelte';
 	import { cn } from '$lib/utils.js';
@@ -21,7 +21,7 @@
 		state?: 'digits' | 'math';
 		digitValue: number;
 		mathValue: string;
-	} & NumberInput.Props = $props();
+	} & NumberInputOld.Props = $props();
 </script>
 
 <div class="">
