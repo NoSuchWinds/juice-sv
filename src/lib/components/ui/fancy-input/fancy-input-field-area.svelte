@@ -94,29 +94,27 @@
 			(a, b) => numberFieldNames.indexOf(a.name) - numberFieldNames.indexOf(b.name)
 		);
 
-		document.addEventListener(
-			'click',
-			(e) => {
-				if (fieldArea.contains(e.target as Node)) {
-					if (bigState === 'drag') return;
-					if ((e.target as HTMLElement).closest('[data-fancy-input-field]')) {
-						const fieldElement = (e.target as HTMLElement).closest(
-							'[data-fancy-input-field]'
-						) as HTMLElement;
-						const valueName = fieldElement.dataset.valueName;
-						if (valueName) {
-							bigState = 'focus';
-							currentSubValueName = valueName;
-						}
+		const documentClickhandler = (e: PointerEvent) => {
+			if (fieldArea.contains(e.target as Node)) {
+				if (bigState === 'drag') return;
+				if ((e.target as HTMLElement).closest('[data-fancy-input-field]')) {
+					const fieldElement = (e.target as HTMLElement).closest(
+						'[data-fancy-input-field]'
+					) as HTMLElement;
+					const valueName = fieldElement.dataset.valueName;
+					if (valueName) {
+						bigState = 'focus';
+						currentSubValueName = valueName;
 					}
-					// console.log(e.target);
-				} else {
-					bigState = 'display';
-					currentSubValueName = null;
 				}
-			},
-			{ capture: true }
-		);
+				// console.log(e.target);
+			} else {
+				bigState = 'display';
+				currentSubValueName = null;
+			}
+		};
+		document.addEventListener('click', documentClickhandler, { capture: true });
+
 		fieldArea.addEventListener('mousedown', (e) => {
 			const fieldElement = (e.target as HTMLElement).closest('[data-fancy-input-field]');
 			const valueName = fieldElement?.getAttribute('data-value-name');
@@ -142,10 +140,13 @@
 				{ once: true }
 			);
 		});
+
 		let isShiftTabbing = false;
-		window.addEventListener('keydown', (event) => {
+		const keydownHandler = (event: KeyboardEvent) => {
 			if (event.key === 'Tab') isShiftTabbing = event.shiftKey;
-		});
+		};
+		window.addEventListener('keydown', keydownHandler);
+
 		fieldArea.addEventListener('focus', (e) => {
 			if (bigState === 'focus') return;
 			setTimeout(() => {
@@ -155,10 +156,12 @@
 				else currentSubValueName = numberFields[0].name;
 			}, 0);
 		});
+
 		fieldArea.addEventListener('blur', (e) => {
 			bigState = 'display';
 			currentSubValueName = null;
 		});
+
 		fieldArea.addEventListener('keydown', (e) => {
 			if (!currentSubValue) return;
 			if (e.key === 'ArrowUp') {
@@ -238,6 +241,11 @@
 				}
 			}
 		});
+
+		return () => {
+			document.removeEventListener('click', documentClickhandler, { capture: true });
+			document.removeEventListener('keydown', keydownHandler);
+		};
 	});
 </script>
 
