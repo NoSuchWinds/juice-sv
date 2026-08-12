@@ -193,7 +193,7 @@
 		numberFields.push(thisField);
 
 		return () => {
-			const index = numberFields.indexOf(thisField);
+			const index = numberFields.findIndex((e) => e.name === thisField.name);
 			if (index !== -1) {
 				numberFields.splice(index, 1);
 			}
