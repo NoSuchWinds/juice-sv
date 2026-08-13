@@ -8,6 +8,7 @@
 		altStep?: number;
 		shiftStep?: number;
 		stringify?: FancyInput.StringifyOptions;
+		size?: 'xs' | 'sm' | 'default' | 'lg';
 	};
 </script>
 
@@ -22,6 +23,7 @@
 		step = 1,
 		altStep = NaN,
 		shiftStep = NaN,
+		size,
 		stringify = {
 			fractionDigits: 0,
 			wholeDigits: 1,
@@ -46,7 +48,7 @@
 	let actions: FancyInput.NumberFieldActions | undefined = $state();
 </script>
 
-<FancyInput.Root data-slot="number-input" size="sm">
+<FancyInput.Root data-slot="number-input" {size}>
 	<FancyInput.FieldArea position="outer" class="gap-0.5 rounded-r-none focus:z-0">
 		<FancyInput.NumberField
 			class="justify-end"
