@@ -2,6 +2,7 @@
 	export type FancyInputRootProps = {
 		size?: 'xs' | 'sm' | 'default' | 'lg';
 		class?: string;
+		style?: string;
 		children?: Snippet;
 		'data-slot'?: string;
 	};
@@ -35,7 +36,8 @@
 
 	const {
 		size = 'default',
-		class: className,
+		class: className = '',
+		style = '',
 		children,
 		'data-slot': dataSlot = 'fancy-input'
 	}: FancyInputRootProps = $props();
@@ -49,6 +51,7 @@
 		'[&>.fancy-input-item]:rounded-md [&>.fancy-input-item:has(~.fancy-input-item)]:rounded-r-none [&>.fancy-input-item~.fancy-input-item]:rounded-l-none',
 		className
 	)}
+	{style}
 	data-fancy-input-root
 	data-slot={dataSlot}
 	data-size={size}

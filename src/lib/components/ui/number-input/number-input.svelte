@@ -10,6 +10,7 @@
 		stringify?: FancyInput.StringifyOptions;
 		size?: 'xs' | 'sm' | 'default' | 'lg';
 		class?: string;
+		style?: string;
 	};
 </script>
 
@@ -32,7 +33,8 @@
 			suffix: '',
 			addPlusOnPositives: false
 		},
-		class: className = ''
+		class: className = '',
+		style = ''
 	}: NumberInputProps = $props();
 
 	let maxWidth: number = $derived.by(() => {
@@ -50,7 +52,7 @@
 	let actions: FancyInput.NumberFieldActions | undefined = $state();
 </script>
 
-<FancyInput.Root data-slot="number-input" {size} class={className}>
+<FancyInput.Root data-slot="number-input" {size} class={className} {style}>
 	<FancyInput.FieldArea position="outer" class="gap-0.5 rounded-r-none focus:z-0">
 		<FancyInput.NumberField
 			class="justify-end"
