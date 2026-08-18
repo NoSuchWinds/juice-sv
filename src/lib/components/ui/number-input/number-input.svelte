@@ -39,6 +39,7 @@
 	}: NumberInputProps = $props();
 
 	let maxWidth: number = $derived.by(() => {
+		const sign = min < 0 || stringify.addPlusOnPositives ? 1 : 0;
 		const wholeDigits = Math.max(
 			stringify.wholeDigits ?? 1,
 			Math.floor(Math.log10(Math.abs(max))) + 1
@@ -47,7 +48,7 @@
 		const fractionDigits = stringify.fractionDigits ?? 0;
 		const prefixLength = stringify.prefix?.length ?? 0;
 		const suffixLength = stringify.suffix?.length ?? 0;
-		return wholeDigits + decimalPoint + fractionDigits + prefixLength + suffixLength;
+		return sign + wholeDigits + decimalPoint + fractionDigits + prefixLength + suffixLength;
 	});
 
 	let actions: FancyInput.NumberFieldActions | undefined = $state();
