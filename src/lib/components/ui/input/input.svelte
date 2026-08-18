@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
-	import { cn, type WithElementRef, buttonish } from '$lib/utils.js';
+	import { cn, type WithElementRef, buttonish, type Size } from '$lib/utils.js';
 	import { type VariantProps, tv } from 'tailwind-variants';
 
 	const inputVariants = tv({
@@ -22,7 +22,7 @@
 		Omit<HTMLInputAttributes, 'type' | 'size'> &
 			({ type: 'file'; files?: FileList } | { type?: InputType; files?: undefined })
 	> & {
-		size?: 'xs' | 'sm' | 'default' | 'lg';
+		size?: Size;
 	};
 
 	let {

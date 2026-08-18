@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Select as SelectPrimitive } from 'bits-ui';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
-	import { cn, type WithoutChild, buttonish } from '$lib/utils.js';
+	import { cn, type WithoutChild, buttonish, type Size } from '$lib/utils.js';
 	import { type VariantProps, tv } from 'tailwind-variants';
 
 	const selectTriggerVariants = tv({
@@ -23,7 +23,7 @@
 		size = 'default',
 		...restProps
 	}: WithoutChild<SelectPrimitive.TriggerProps> & {
-		size?: 'xs' | 'sm' | 'default' | 'lg';
+		size?: Size;
 	} = $props();
 </script>
 

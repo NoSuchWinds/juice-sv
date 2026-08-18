@@ -3,7 +3,7 @@
 		value: Temporal.PlainTime;
 		showSeconds?: boolean;
 		show24Hour?: boolean;
-		size?: 'xs' | 'sm' | 'default' | 'lg';
+		size?: Size;
 		// hour: number;
 		// minute: number;
 	};
@@ -14,6 +14,7 @@
 	import { Clock } from '@lucide/svelte';
 	import type { NumberFieldActions } from '../fancy-input/fancy-input-number-field.svelte';
 	import Button from '../button/button.svelte';
+	import type { Size } from '$lib/utils.js';
 
 	let {
 		value = $bindable(),

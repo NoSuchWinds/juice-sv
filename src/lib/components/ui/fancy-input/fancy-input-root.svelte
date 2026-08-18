@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	export type FancyInputRootProps = {
-		size?: 'xs' | 'sm' | 'default' | 'lg';
+		size?: Size;
 		class?: string;
 		style?: string;
 		children?: Snippet;
@@ -18,7 +18,7 @@
 </script>
 
 <script lang="ts">
-	import { cn, buttonish } from '$lib/utils.js';
+	import { cn, buttonish, type Size } from '$lib/utils.js';
 	import type { Snippet } from 'svelte';
 	import { type VariantProps, tv } from 'tailwind-variants';
 

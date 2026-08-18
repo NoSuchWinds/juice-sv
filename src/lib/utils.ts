@@ -14,6 +14,15 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & {
 	ref?: U | null;
 };
 
+export type Size = 'xs' | 'sm' | 'default' | 'lg';
+export type IconSize = 'icon-xs' | 'icon-sm' | 'icon' | 'icon-lg';
+export function sizeToIconSize(size: Size): IconSize {
+	if (size === 'xs') return 'icon-xs';
+	if (size === 'sm') return 'icon-sm';
+	if (size === 'lg') return 'icon-lg';
+	return 'icon';
+}
+
 export const buttonish = {
 	base: 'rounded-md border text-sm shadow-xs',
 	default: 'h-8 in-data-[slot=button-group]:rounded-md',

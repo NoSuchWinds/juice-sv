@@ -8,7 +8,7 @@
 		altStep?: number;
 		shiftStep?: number;
 		stringify?: FancyInput.StringifyOptions;
-		size?: 'xs' | 'sm' | 'default' | 'lg';
+		size?: Size;
 		class?: string;
 		style?: string;
 	};
@@ -16,6 +16,7 @@
 
 <script lang="ts">
 	import { FancyInput } from '$lib/index.js';
+	import type { Size } from '$lib/utils.js';
 
 	let {
 		value = $bindable(),
