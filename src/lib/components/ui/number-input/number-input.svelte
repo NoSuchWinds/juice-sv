@@ -11,6 +11,7 @@
 		size?: Size;
 		class?: string;
 		style?: string;
+		defaultValue?: number;
 	};
 </script>
 
@@ -35,7 +36,8 @@
 			addPlusOnPositives: false
 		},
 		class: className = '',
-		style = ''
+		style = '',
+		defaultValue
 	}: NumberInputProps = $props();
 
 	let maxWidth: number = $derived.by(() => {
@@ -68,6 +70,7 @@
 			{shiftStep}
 			{stringify}
 			bind:actions
+			{defaultValue}
 		/>
 	</FancyInput.FieldArea>
 	<FancyInput.UpDown {actions} />
