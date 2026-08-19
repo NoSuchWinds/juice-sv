@@ -37,7 +37,17 @@
 				stringify: (value: number) => string;
 				destringify: (stringValue: string) => number | null;
 		  }
-	);
+	) &
+		(
+			| {
+					defaultValue?: number;
+					ondblclick?: never;
+			  }
+			| {
+					ondblclick?: EventHandler;
+					defaultValue?: never;
+			  }
+		);
 
 	export type StringifyOptions = {
 		fractionDigits?: number; // digits after the decimal place
@@ -65,6 +75,7 @@
 	} from './context.ts';
 	import type { FancyInputFieldState } from './fancy-input-field-area.svelte';
 	import { onMount } from 'svelte';
+	import type { EventHandler } from 'svelte/elements';
 
 	let {
 		valueName,
@@ -86,7 +97,9 @@
 		nextFn = () => false,
 		actions = $bindable(),
 		class: className = '',
-		style = ''
+		style = '',
+		defaultValue,
+		ondblclick
 	}: FancyInputNumberFieldProps = $props();
 
 	function increment(event: MouseEvent | KeyboardEvent | null, dir: 1 | -1) {
@@ -209,6 +222,7 @@
 	// 	);
 </script>
 
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 	data-fancy-input-field
 	data-fancy-input-number-field
@@ -219,6 +233,10 @@
 		className
 	)}
 	{style}
+	ondblclick={(e) => {
+		if (ondblclick) ondblclick(e);
+		else if (defaultValue !== undefined) value = defaultValue;
+	}}
 >
 	<div class={cn('relative h-min leading-none tabular-nums')}>
 		<div>
