@@ -9,6 +9,7 @@
 <script lang="ts">
 	// TODO: ??? circular?
 	import * as Select from '$lib/components/ui/select/index.js';
+	import type { Size } from '$lib/utils.js';
 
 	let {
 		value = $bindable(''),
@@ -19,7 +20,7 @@
 		options: string[] | SelectOption[];
 		value?: string;
 		placeholder?: string;
-		size?: 'sm' | 'default';
+		size?: Size;
 	} = $props();
 	const options: SelectOption[] = (() => {
 		if (restProps.options.length === 0) return [];
