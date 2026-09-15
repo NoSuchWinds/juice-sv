@@ -1,7 +1,10 @@
 // TODO: a lot of these need props exported still
 // TODO: some components have only Foo.Bar; others also include Foo.FooBar
 
-export { KbdShortcutProvider } from './components/kbd-shortcut-provider/index.js';
+export {
+	KbdShortcutProvider,
+	getKbdShortcutContext
+} from './components/kbd-shortcut-provider/index.js';
 export { ButtonOld } from './components/ui/button-old/index.ts';
 export { Button } from './components/ui/button/index.ts';
 export * as ButtonGroup from './components/ui/button-group/index.js';
