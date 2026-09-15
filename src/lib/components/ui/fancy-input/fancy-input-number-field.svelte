@@ -228,7 +228,7 @@
 	data-fancy-input-number-field
 	data-value-name={valueName}
 	class={cn(
-		'fancy-input-number-field relative flex items-center self-stretch slashed-zero tabular-nums',
+		'fancy-input-number-field relative flex cursor-ns-resize items-center self-stretch slashed-zero tabular-nums',
 		fieldState === 'focus' || fieldState === 'edit' ? 'bg-Highlight' : '',
 		className
 	)}
