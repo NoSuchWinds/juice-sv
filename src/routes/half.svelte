@@ -30,6 +30,7 @@
 	import { Trash2, X } from '@lucide/svelte';
 	import { tableForDownload } from '$lib/data.js';
 	import { onMount } from 'svelte';
+	import { getKbdShortcutContext } from '$lib/index.js';
 
 	let showBookmarks = $state(true);
 	let showFullURLs = $state(false);
@@ -65,6 +66,11 @@
 		period: 'am'
 	});
 	let faceSize: number = $state(192);
+
+	const kbdShortcutContext = getKbdShortcutContext();
+	kbdShortcutContext.register({ keyCode: 'KeyJ', modifiers: ['cmd/ctrl'] }, (e: KeyboardEvent) => {
+		console.log(e);
+	});
 </script>
 
 <div class="bg-background text-foreground p-2 pb-96">
