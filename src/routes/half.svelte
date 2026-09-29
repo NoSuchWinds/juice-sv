@@ -22,7 +22,8 @@
 		ClockWidget,
 		TimeInput,
 		RadioGroup,
-		Popover
+		Popover,
+		getResizeObserver
 	} from '$lib/index.js';
 
 	import { convertLatexToMarkup, convertLatexToMathMl } from 'mathlive';
@@ -65,6 +66,15 @@
 		period: 'am'
 	});
 	let faceSize: number = $state(192);
+
+	const resize = getResizeObserver();
+	let resizeObserverDemoBox: HTMLDivElement;
+	let resizeObserverDemoBoxWidth: number = $state(NaN);
+	onMount(() => {
+		resize.observe(resizeObserverDemoBox, (entry) => {
+			resizeObserverDemoBoxWidth = entry.borderBoxSize[0].inlineSize;
+		});
+	});
 </script>
 
 <div class="bg-background text-foreground p-2 pb-96">
@@ -617,6 +627,20 @@
 			<TimeInput value={timeWidgetTime} />
 			<TimeInput value={timeWidgetTime} />
 		</ButtonGroup.Root>
+	</section>
+
+	<section>
+		<h2>SharedResizeObserver</h2>
+
+		<div class="w-[20vw] border bg-amber-100 p-4" bind:this={resizeObserverDemoBox}>
+			<p class="mb-2 text-sm">Resize the window to see the value update.</p>
+			<p class="">
+				20vw =
+				<span class="font-bold">
+					{resizeObserverDemoBoxWidth.toFixed(2)}px
+				</span>
+			</p>
+		</div>
 	</section>
 </div>
 
