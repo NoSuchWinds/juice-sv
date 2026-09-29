@@ -10,9 +10,7 @@
 
 	let { children }: ResizeObserverProviderProps = $props();
 
-	onMount(() => {
-		setResizeObserverContext(new SharedResizeObserver());
-	});
+	setResizeObserverContext(new SharedResizeObserver());
 </script>
 
 {@render children?.()}
