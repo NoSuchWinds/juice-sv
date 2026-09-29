@@ -16,7 +16,7 @@ Include the following in `.npmrc`:
 Include the following in `.env`:
 
 ```
-GITHUB_TOKEN="op://Personal/Github/yjf4y4zxlqnwuas5tsd26veuly"
+GITHUB_TOKEN="op://Personal/Github/hqmwjwqrrne2kz543x6frvqjya"
 ```
 
 Run:
