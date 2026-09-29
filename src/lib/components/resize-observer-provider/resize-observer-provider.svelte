@@ -5,9 +5,14 @@
 </script>
 
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
+	import { setResizeObserverContext, SharedResizeObserver } from './context.js';
 
 	let { children }: ResizeObserverProviderProps = $props();
+
+	onMount(() => {
+		setResizeObserverContext(new SharedResizeObserver());
+	});
 </script>
 
 {@render children?.()}
