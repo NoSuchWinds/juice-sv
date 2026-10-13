@@ -215,16 +215,27 @@
 	<section>
 		<h2>ButtonGroup</h2>
 
-		<ButtonGroup.Root>
+		<ButtonGroup.Root class="mb-2">
 			<Button variant="outline" size="default">One</Button>
 			<Button variant="outline" size="default">Two</Button>
 			<Button variant="outline" size="default">Three</Button>
 		</ButtonGroup.Root>
 
-		<ButtonGroup.Root>
+		<ButtonGroup.Root class="mb-2">
 			<Button size="icon" variant="secondary"><Trash2 /></Button>
 			<Button size="icon" variant="secondary"><Trash2 /></Button>
 			<Button size="icon" variant="secondary"><Trash2 /></Button>
+		</ButtonGroup.Root>
+
+		<ButtonGroup.Root class="mb-2">
+			<Button variant="outline" size="default">One</Button>
+			<Button variant="destructive" size="default">Two</Button>
+			<Button variant="outline" size="default">Three</Button>
+			<Button variant="secondary" size="default">Four</Button>
+			<Button variant="secondary" size="default">Five</Button>
+			<Button variant="default" size="default">Six</Button>
+			<Button variant="default" size="default">Seven</Button>
+			<Button variant="outline" size="default">Eight</Button>
 		</ButtonGroup.Root>
 
 		<h3>With tooltip</h3>
@@ -590,6 +601,7 @@
 							variant="secondary"><Trash2 /></Button
 						>
 						<Button {size} variant="secondary">Button</Button>
+						<Input {size} class="w-15" placeholder="Input" />
 					</ButtonGroup.Root>
 					<ButtonGroup.Root>
 						<Button {size} variant="outline">Group</Button>
