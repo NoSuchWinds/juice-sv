@@ -77,7 +77,7 @@
 	});
 </script>
 
-<div class="bg-background text-foreground p-2 pb-96">
+<div class="bg-background text-foreground p-2 pb-[100vh]">
 	<h1 class="mb-4 text-3xl font-bold">Components</h1>
 
 	<section>
