@@ -4,6 +4,7 @@
 		Button,
 		ButtonGroup,
 		ButtonsSelectMany,
+		ButtonsSelectOne,
 		DropdownMenu,
 		Label,
 		Checkbox,
@@ -82,6 +83,8 @@
 	let threeChecked = $state(false);
 	let fourChecked = $state(false);
 	let fiveChecked = $state(false);
+
+	let selectedNumber2 = $state('four');
 </script>
 
 <div class="bg-background text-foreground p-2 pb-[100vh]">
@@ -665,7 +668,7 @@
 	<section>
 		<h2>ButtonGroup semantic styles</h2>
 
-		<div class="flex flex-row items-center gap-4">
+		<div class="mb-4 flex flex-row items-center gap-4">
 			ButtonsSelectMany
 			<ButtonsSelectMany.Root>
 				<ButtonsSelectMany.Item bind:checked={oneChecked}>One</ButtonsSelectMany.Item>
@@ -678,6 +681,17 @@
 					><Tally5 /></ButtonsSelectMany.Item
 				>
 			</ButtonsSelectMany.Root>
+		</div>
+
+		<div class="flex flex-row items-center gap-4">
+			ButtonsSelectOne
+			<ButtonsSelectOne.Root bind:value={selectedNumber2}>
+				<ButtonsSelectOne.Item value="one">One</ButtonsSelectOne.Item>
+				<ButtonsSelectOne.Item value="two">Two</ButtonsSelectOne.Item>
+				<ButtonsSelectOne.Item value="three" size="icon"><TreePine /></ButtonsSelectOne.Item>
+				<ButtonsSelectOne.Item value="four">Four</ButtonsSelectOne.Item>
+				<ButtonsSelectOne.Item value="five" size="icon"><Tally5 /></ButtonsSelectOne.Item>
+			</ButtonsSelectOne.Root>
 		</div>
 	</section>
 </div>
