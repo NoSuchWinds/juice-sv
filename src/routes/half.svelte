@@ -3,6 +3,7 @@
 		ButtonOld,
 		Button,
 		ButtonGroup,
+		ButtonsSelectMany,
 		DropdownMenu,
 		Label,
 		Checkbox,
@@ -28,7 +29,7 @@
 
 	import { convertLatexToMarkup, convertLatexToMathMl } from 'mathlive';
 
-	import { Trash2, X } from '@lucide/svelte';
+	import { Trash2, X, TreePine, ChevronDown, Tally5 } from '@lucide/svelte';
 	import { tableForDownload } from '$lib/data.js';
 	import { onMount } from 'svelte';
 
@@ -75,6 +76,12 @@
 			resizeObserverDemoBoxWidth = entry.borderBoxSize[0].inlineSize;
 		});
 	});
+
+	let oneChecked = $state(false);
+	let twoChecked = $state(true);
+	let threeChecked = $state(false);
+	let fourChecked = $state(false);
+	let fiveChecked = $state(false);
 </script>
 
 <div class="bg-background text-foreground p-2 pb-[100vh]">
@@ -652,6 +659,25 @@
 					{resizeObserverDemoBoxWidth.toFixed(2)}px
 				</span>
 			</p>
+		</div>
+	</section>
+
+	<section>
+		<h2>ButtonGroup semantic styles</h2>
+
+		<div class="flex flex-row items-center gap-4">
+			ButtonsSelectMany
+			<ButtonsSelectMany.Root>
+				<ButtonsSelectMany.Item bind:checked={oneChecked}>One</ButtonsSelectMany.Item>
+				<ButtonsSelectMany.Item bind:checked={twoChecked}>Two</ButtonsSelectMany.Item>
+				<ButtonsSelectMany.Item bind:checked={threeChecked} size="icon"
+					><TreePine /></ButtonsSelectMany.Item
+				>
+				<ButtonsSelectMany.Item bind:checked={fourChecked}>Four</ButtonsSelectMany.Item>
+				<ButtonsSelectMany.Item bind:checked={fiveChecked} size="icon"
+					><Tally5 /></ButtonsSelectMany.Item
+				>
+			</ButtonsSelectMany.Root>
 		</div>
 	</section>
 </div>
