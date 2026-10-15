@@ -673,10 +673,21 @@
 			<ButtonsSelectMany.Root>
 				<ButtonsSelectMany.Item bind:checked={oneChecked}>One</ButtonsSelectMany.Item>
 				<ButtonsSelectMany.Item bind:checked={twoChecked}>Two</ButtonsSelectMany.Item>
-				<ButtonsSelectMany.Item bind:checked={threeChecked} size="icon"
-					><TreePine /></ButtonsSelectMany.Item
+				<ButtonsSelectMany.Item
+					bind:checked={threeChecked}
+					size="icon"
+					tooltipContent="Tree, like three :)"><TreePine /></ButtonsSelectMany.Item
 				>
-				<ButtonsSelectMany.Item bind:checked={fourChecked}>Four</ButtonsSelectMany.Item>
+				<ButtonsSelectMany.Item bind:checked={fourChecked}>
+					Four
+					{#snippet tooltipContent()}
+						<math>
+							<mn>2</mn>
+							<mo>+</mo>
+							<mn>2</mn>
+						</math>
+					{/snippet}
+				</ButtonsSelectMany.Item>
 				<ButtonsSelectMany.Item bind:checked={fiveChecked} size="icon"
 					><Tally5 /></ButtonsSelectMany.Item
 				>
@@ -688,8 +699,19 @@
 			<ButtonsSelectOne.Root bind:value={selectedNumber2}>
 				<ButtonsSelectOne.Item value="one">One</ButtonsSelectOne.Item>
 				<ButtonsSelectOne.Item value="two">Two</ButtonsSelectOne.Item>
-				<ButtonsSelectOne.Item value="three" size="icon"><TreePine /></ButtonsSelectOne.Item>
-				<ButtonsSelectOne.Item value="four">Four</ButtonsSelectOne.Item>
+				<ButtonsSelectOne.Item value="three" size="icon" tooltipContent="Tree, like three :)"
+					><TreePine /></ButtonsSelectOne.Item
+				>
+				<ButtonsSelectOne.Item value="four">
+					Four
+					{#snippet tooltipContent()}
+						<math>
+							<mn>2</mn>
+							<mo>+</mo>
+							<mn>2</mn>
+						</math>
+					{/snippet}
+				</ButtonsSelectOne.Item>
 				<ButtonsSelectOne.Item value="five" size="icon"><Tally5 /></ButtonsSelectOne.Item>
 			</ButtonsSelectOne.Root>
 		</div>
