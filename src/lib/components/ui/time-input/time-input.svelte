@@ -28,7 +28,7 @@
 </script>
 
 <FancyInput.Root data-slot="time-input" {size}>
-	<FancyInput.FieldArea position="outer" class="gap-0.5 rounded-r-none focus:z-0">
+	<FancyInput.FieldArea position="outer" class="gap-0.5">
 		<!-- <FancyInput.ContentArea class="gap-0.5"> -->
 		<FancyInput.NumberField
 			class="w-[2ch]"
