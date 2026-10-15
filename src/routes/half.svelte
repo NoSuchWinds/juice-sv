@@ -79,8 +79,8 @@
 	});
 
 	let oneChecked = $state(false);
-	let twoChecked = $state(true);
-	let threeChecked = $state(false);
+	let twoChecked = $state(false);
+	let threeChecked = $state(true);
 	let fourChecked = $state(false);
 	let fiveChecked = $state(false);
 
@@ -694,7 +694,7 @@
 			</ButtonsSelectMany.Root>
 		</div>
 
-		<div class="flex flex-row items-center gap-4">
+		<div class="mb-4 flex flex-row items-center gap-4">
 			ButtonsSelectOne
 			<ButtonsSelectOne.Root bind:value={selectedNumber2}>
 				<ButtonsSelectOne.Item value="one">One</ButtonsSelectOne.Item>
@@ -714,6 +714,42 @@
 				</ButtonsSelectOne.Item>
 				<ButtonsSelectOne.Item value="five" size="icon"><Tally5 /></ButtonsSelectOne.Item>
 			</ButtonsSelectOne.Root>
+		</div>
+
+		<div class="flex flex-row items-center gap-4">
+			In ButtonGroup
+			<ButtonGroup.Root>
+				<Button variant="secondary" size="icon"><Trash2 /></Button>
+				<Button variant="secondary">Action</Button>
+				<ButtonsSelectOne.Root bind:value={selectedNumber2}>
+					<ButtonsSelectOne.Item value="one">One</ButtonsSelectOne.Item>
+					<ButtonsSelectOne.Item value="two">Two</ButtonsSelectOne.Item>
+					<ButtonsSelectOne.Item value="three" size="icon" tooltipContent="Tree, like three :)"
+						><TreePine /></ButtonsSelectOne.Item
+					>
+					<ButtonsSelectOne.Item value="four">
+						Four
+						{#snippet tooltipContent()}
+							<math>
+								<mn>2</mn>
+								<mo>+</mo>
+								<mn>2</mn>
+							</math>
+						{/snippet}
+					</ButtonsSelectOne.Item>
+					<ButtonsSelectOne.Item value="five" size="icon"><Tally5 /></ButtonsSelectOne.Item>
+				</ButtonsSelectOne.Root>
+				<Input class="w-30" placeholder="Input" />
+				<ButtonsSelectMany.Root>
+					<ButtonsSelectMany.Item bind:checked={oneChecked}>One</ButtonsSelectMany.Item>
+					<ButtonsSelectMany.Item bind:checked={twoChecked}>Two</ButtonsSelectMany.Item>
+					<ButtonsSelectMany.Item
+						bind:checked={threeChecked}
+						size="icon"
+						tooltipContent="Tree, like three :)"><TreePine /></ButtonsSelectMany.Item
+					>
+				</ButtonsSelectMany.Root>
+			</ButtonGroup.Root>
 		</div>
 	</section>
 </div>
