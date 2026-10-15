@@ -25,7 +25,7 @@ export function sizeToIconSize(size: Size): IconSize {
 }
 
 export const buttonish = {
-	base: 'rounded-md border text-sm shadow-xs',
+	base: "rounded-md border text-sm shadow-xs [&_svg:not([class*='size-'])]:size-4",
 	default: 'h-8',
 	xs: 'h-6 text-xs',
 	sm: 'h-7',
