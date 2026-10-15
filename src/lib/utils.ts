@@ -26,9 +26,9 @@ export function sizeToIconSize(size: Size): IconSize {
 
 export const buttonish = {
 	base: 'rounded-md border text-sm shadow-xs',
-	default: 'h-8 in-data-[slot=button-group]:rounded-md',
-	xs: 'h-6 text-xs in-data-[slot=button-group]:rounded-md',
-	sm: 'h-7 in-data-[slot=button-group]:rounded-md',
+	default: 'h-8',
+	xs: 'h-6 text-xs',
+	sm: 'h-7',
 	lg: 'h-10 text-base'
 };
 
