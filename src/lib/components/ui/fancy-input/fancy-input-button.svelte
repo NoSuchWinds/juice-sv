@@ -38,6 +38,7 @@
 
 {#if ariaHide}
 	<div
+		data-subslot
 		class={cn(
 			fancyInputButtonVariants({ shape }),
 			// 'group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',
@@ -52,6 +53,7 @@
 	</div>
 {:else}
 	<button
+		data-subslot
 		class={cn(
 			fancyInputButtonVariants({ shape }),
 			// 'group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',
