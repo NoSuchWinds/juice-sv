@@ -25,9 +25,8 @@
 				lg: `gap-1.5 px-5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 ${buttonish.lg}`,
 				icon: 'size-8',
 				'icon-xs':
-					"size-6 rounded-[min(var(--radius-md),8px)] in-data-[slot=button-group]:rounded-md [&_svg:not([class*='size-'])]:size-3",
-				'icon-sm':
-					'size-7 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md',
+					"size-6 rounded-[min(var(--radius-md),8px)] [&_svg:not([class*='size-'])]:size-3",
+				'icon-sm': 'size-7 rounded-[min(var(--radius-md),10px)]',
 				'icon-lg': 'size-10'
 			}
 		},
