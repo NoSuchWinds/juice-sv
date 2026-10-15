@@ -29,7 +29,11 @@ export const buttonish = {
 	default: 'h-8',
 	xs: 'h-6 text-xs',
 	sm: 'h-7',
-	lg: 'h-10 text-base'
+	lg: 'h-10 text-base',
+	icon: 'size-8',
+	'icon-xs': "size-6 [&_svg:not([class*='size-'])]:size-3",
+	'icon-sm': 'size-7',
+	'icon-lg': 'size-10'
 };
 
 export function clamp(min: number | undefined, n: number, max: number | undefined): number {

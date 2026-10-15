@@ -23,10 +23,10 @@
 				xs: `gap-1 px-2 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3 ${buttonish.xs}`,
 				sm: `gap-1 px-2.5 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 ${buttonish.sm}`,
 				lg: `gap-1.5 px-5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 ${buttonish.lg}`,
-				icon: 'size-8',
-				'icon-xs': "size-6 [&_svg:not([class*='size-'])]:size-3",
-				'icon-sm': 'size-7',
-				'icon-lg': 'size-10'
+				icon: buttonish.icon,
+				'icon-xs': buttonish['icon-xs'],
+				'icon-sm': buttonish['icon-sm'],
+				'icon-lg': buttonish['icon-lg']
 			}
 		},
 		defaultVariants: {
