@@ -5,6 +5,7 @@
 		ButtonGroup,
 		ButtonsSelectMany,
 		ButtonsSelectOne,
+		ButtonsSelectOneOrZero,
 		DropdownMenu,
 		Label,
 		Checkbox,
@@ -84,7 +85,8 @@
 	let fourChecked = $state(false);
 	let fiveChecked = $state(false);
 
-	let selectedNumber2 = $state('four');
+	let selectedNumber2: string = $state('four');
+	let selectedNumber3: string | null = $state('four');
 </script>
 
 <div class="bg-background text-foreground p-2 pb-[100vh]">
@@ -716,12 +718,36 @@
 			</ButtonsSelectOne.Root>
 		</div>
 
+		<div class="mb-4 flex flex-row items-center gap-4">
+			ButtonsSelectOneOrZero
+			<ButtonsSelectOneOrZero.Root bind:value={selectedNumber3}>
+				<ButtonsSelectOneOrZero.Item value="one">One</ButtonsSelectOneOrZero.Item>
+				<ButtonsSelectOneOrZero.Item value="two">Two</ButtonsSelectOneOrZero.Item>
+				<ButtonsSelectOneOrZero.Item value="three" size="icon" tooltipContent="Tree, like three :)"
+					><TreePine /></ButtonsSelectOneOrZero.Item
+				>
+				<ButtonsSelectOneOrZero.Item value="four">
+					Four
+					{#snippet tooltipContent()}
+						<math>
+							<mn>2</mn>
+							<mo>+</mo>
+							<mn>2</mn>
+						</math>
+					{/snippet}
+				</ButtonsSelectOneOrZero.Item>
+				<ButtonsSelectOneOrZero.Item value="five" size="icon"
+					><Tally5 /></ButtonsSelectOneOrZero.Item
+				>
+			</ButtonsSelectOneOrZero.Root>
+		</div>
+
 		<div class="flex flex-row items-center gap-4">
 			In ButtonGroup
 			<ButtonGroup.Root>
 				<Button variant="secondary" size="icon"><Trash2 /></Button>
 				<Button variant="secondary">Action</Button>
-				<ButtonsSelectOne.Root bind:value={selectedNumber2}>
+				<ButtonsSelectOne.Root bind:value={selectedNumber}>
 					<ButtonsSelectOne.Item value="one">One</ButtonsSelectOne.Item>
 					<ButtonsSelectOne.Item value="two">Two</ButtonsSelectOne.Item>
 					<ButtonsSelectOne.Item value="three" size="icon" tooltipContent="Tree, like three :)"
