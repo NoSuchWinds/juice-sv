@@ -252,24 +252,24 @@
 
 		<ButtonGroup.Root>
 			<Tooltip.Root>
-				<Tooltip.Trigger>
-					<Button variant="outline" size="icon">1</Button>
+				<Tooltip.Trigger class={Button.variants({ variant: 'outline', size: 'icon' })}>
+					1
 				</Tooltip.Trigger>
 				<Tooltip.Content>
 					<p>One</p>
 				</Tooltip.Content>
 			</Tooltip.Root>
 			<Tooltip.Root>
-				<Tooltip.Trigger>
-					<Button variant="outline" size="icon">2</Button>
+				<Tooltip.Trigger class={Button.variants({ variant: 'outline', size: 'icon' })}>
+					2
 				</Tooltip.Trigger>
 				<Tooltip.Content>
 					<p>Two</p>
 				</Tooltip.Content>
 			</Tooltip.Root>
 			<Tooltip.Root>
-				<Tooltip.Trigger>
-					<Button variant="outline" size="icon">3</Button>
+				<Tooltip.Trigger class={Button.variants({ variant: 'outline', size: 'icon' })}>
+					3
 				</Tooltip.Trigger>
 				<Tooltip.Content>
 					<p>Three</p>

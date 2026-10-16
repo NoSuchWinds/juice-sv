@@ -41,6 +41,6 @@
 	const { class: className, children, bg, doHover }: FancyInputItemProps = $props();
 </script>
 
-<span class={cn(fancyInputItemVariants({ bg, doHover }), className)}>
+<span data-subslot class={cn(fancyInputItemVariants({ bg, doHover }), className)}>
 	{@render children?.()}
 </span>
