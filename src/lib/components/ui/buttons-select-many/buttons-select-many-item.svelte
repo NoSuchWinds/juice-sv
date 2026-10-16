@@ -49,6 +49,7 @@
 {#if tooltipContent}
 	<Tooltip.Root>
 		<Tooltip.Trigger
+			data-subslot
 			class={cn(buttonsSelectManyItemVariants({ size, checked }), '', className)}
 			aria-pressed={checked}
 			data-slot="buttons-select-many-item"
@@ -68,6 +69,7 @@
 	</Tooltip.Root>
 {:else}
 	<button
+		data-subslot
 		class={cn(buttonsSelectManyItemVariants({ size, checked }), '', className)}
 		aria-pressed={checked}
 		data-slot="buttons-select-many-item"
