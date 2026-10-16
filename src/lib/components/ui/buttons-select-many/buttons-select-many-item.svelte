@@ -6,13 +6,6 @@
 		children?: Snippet;
 		tooltipContent?: Snippet | string;
 	};
-</script>
-
-<script lang="ts">
-	import type { Snippet } from 'svelte';
-	import { buttonish, cn, type IconSize, type Size } from '$lib/utils.js';
-	import { tv } from 'tailwind-variants';
-	import { Tooltip } from '$lib/index.js';
 
 	export const buttonsSelectManyItemVariants = tv({
 		base: `border cursor-pointer text-sm focus-ring font-medium active:not-aria-[haspopup]:translate-y-px inline-flex shrink-0 items-center justify-center whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0`,
@@ -36,6 +29,13 @@
 			size: 'default'
 		}
 	});
+</script>
+
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import { buttonish, cn, type IconSize, type Size } from '$lib/utils.js';
+	import { tv } from 'tailwind-variants';
+	import { Tooltip } from '$lib/index.js';
 
 	let {
 		checked = $bindable(),

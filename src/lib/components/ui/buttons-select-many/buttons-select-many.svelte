@@ -4,12 +4,6 @@
 		class?: string;
 		children?: Snippet;
 	};
-</script>
-
-<script lang="ts">
-	import type { Snippet } from 'svelte';
-	import { buttonish, cn, type Size } from '$lib/utils.js';
-	import { tv } from 'tailwind-variants';
 
 	export const buttonsSelectManyVariants = tv({
 		base: `${buttonish.base} flex w-fit border-none`,
@@ -20,8 +14,17 @@
 				vertical:
 					'flex-col *:first:rounded-t-md *:last:rounded-b-md [&>:not(:first-child)]:border-t-0'
 			}
+		},
+		defaultVariants: {
+			orientation: 'horizontal'
 		}
 	});
+</script>
+
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import { buttonish, cn, type Size } from '$lib/utils.js';
+	import { tv } from 'tailwind-variants';
 
 	let {
 		orientation = 'horizontal',

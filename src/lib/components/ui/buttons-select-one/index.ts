@@ -1,5 +1,11 @@
-import Root, { type ButtonsSelectOneProps } from './buttons-select-one.svelte';
-import Item, { type ButtonsSelectOneItemProps } from './buttons-select-one-item.svelte';
+import Root, {
+	type ButtonsSelectOneProps,
+	buttonsSelectOneVariants
+} from './buttons-select-one.svelte';
+import Item, {
+	type ButtonsSelectOneItemProps,
+	buttonsSelectOneItemVariants
+} from './buttons-select-one-item.svelte';
 
 export {
 	Root,
@@ -7,5 +13,9 @@ export {
 	type ButtonsSelectOneProps,
 	type ButtonsSelectOneProps as RootProps,
 	type ButtonsSelectOneItemProps,
-	type ButtonsSelectOneItemProps as ItemProps
+	type ButtonsSelectOneItemProps as ItemProps,
+	buttonsSelectOneVariants,
+	buttonsSelectOneItemVariants,
+	buttonsSelectOneVariants as rootVariants,
+	buttonsSelectOneItemVariants as itemVariants
 };

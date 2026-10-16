@@ -5,13 +5,6 @@
 		class?: string;
 		children?: Snippet;
 	};
-</script>
-
-<script lang="ts">
-	import type { Snippet } from 'svelte';
-	import { buttonish, cn, type Size } from '$lib/utils.js';
-	import { tv } from 'tailwind-variants';
-	import { setValueContext } from './context.ts';
 
 	export const buttonsSelectOneVariants = tv({
 		base: `${buttonish.base} flex w-fit border-none`,
@@ -22,8 +15,18 @@
 				vertical:
 					'flex-col *:first:rounded-t-md *:last:rounded-b-md *:first:border-t *:last:border-b'
 			}
+		},
+		defaultVariants: {
+			orientation: 'horizontal'
 		}
 	});
+</script>
+
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import { buttonish, cn, type Size } from '$lib/utils.js';
+	import { tv } from 'tailwind-variants';
+	import { setValueContext } from './context.ts';
 
 	let {
 		value = $bindable(),
