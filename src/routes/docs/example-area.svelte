@@ -11,7 +11,7 @@
 		className
 	)}
 >
-	<div class="p-4">
+	<div class="p-8">
 		{@render children?.()}
 	</div>
 </div>
