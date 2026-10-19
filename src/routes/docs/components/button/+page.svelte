@@ -75,8 +75,7 @@
 	<li><code>secondary</code> should be used for the majority of buttons.</li>
 	<li><code>ghost</code> is subtler.</li>
 	<li>
-		<code>outline</code> is generally discouraged to distinguish between buttons and other
-		components, like
+		<code>outline</code> is generally discouraged to distinguish from other components, like
 		<a href="/docs/components/buttons-select-many"><code>ButtonsSelectMany</code></a>.
 	</li>
 	<li><code>destructive</code> is for destructive actions.</li>
