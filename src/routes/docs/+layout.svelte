@@ -5,8 +5,6 @@
 	import { cn } from '$lib/utils.js';
 	import { components } from './component-registry.ts';
 
-	$inspect(page.route.id);
-
 	let { children, data }: LayoutProps = $props();
 </script>
 
@@ -28,11 +26,18 @@
 				)}>Installation</a
 			>
 			<a
-				href="/docs/styling"
+				href="/docs/customization"
 				class={cn(
 					'hover:bg-muted w-max rounded px-2 py-0.5 transition-colors',
-					page.route.id === '/docs/styling' && 'bg-secondary hover:bg-secondary-hover'
-				)}>Styling</a
+					page.route.id === '/docs/customization' && 'bg-secondary hover:bg-secondary-hover'
+				)}>Customization</a
+			>
+			<a
+				href="/docs/style-guide"
+				class={cn(
+					'hover:bg-muted w-max rounded px-2 py-0.5 transition-colors',
+					page.route.id === '/docs/style-guide' && 'bg-secondary hover:bg-secondary-hover'
+				)}>Style guide</a
 			>
 			<a
 				href="/docs/components"
@@ -41,7 +46,7 @@
 					page.route.id === '/docs/components' && 'bg-secondary hover:bg-secondary-hover'
 				)}>Components</a
 			>
-			<div class="ml-3 flex flex-col gap-1">
+			<div class="border-border/50 ml-3 flex flex-col gap-1 border-l pl-1">
 				{#each components as component}
 					<a
 						href="/docs/components/{component.id}"
@@ -55,9 +60,11 @@
 			</div>
 		</nav>
 	</div>
-	<div
-		class="prose prose-code:bg-secondary prose-code:rounded prose-code:before:content-none prose-code:after:content-none prose-code:px-1 prose-code:py-0.5 mx-auto"
-	>
-		{@render children?.()}
+	<div class="mx-auto">
+		<div
+			class="prose prose-code:bg-secondary prose-code:rounded prose-code:before:content-none prose-code:after:content-none prose-code:px-1 prose-code:py-0.5 w-max"
+		>
+			{@render children?.()}
+		</div>
 	</div>
 </div>

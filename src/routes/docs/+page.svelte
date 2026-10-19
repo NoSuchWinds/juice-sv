@@ -17,7 +17,7 @@
 	> to build your own library.
 </p>
 
-<div class="grid grid-cols-3 gap-2 py-2">
+<div class="grid grid-cols-4 gap-2 py-2">
 	<a
 		class="bg-secondary hover:bg-secondary-hover flex justify-center rounded-md p-6 transition-colors"
 		href="/docs/installation"
@@ -26,9 +26,15 @@
 	</a>
 	<a
 		class="bg-secondary hover:bg-secondary-hover flex justify-center rounded-md p-6 transition-colors"
-		href="/docs/styling"
+		href="/docs/customization"
 	>
-		Styling
+		Customization
+	</a>
+	<a
+		class="bg-secondary hover:bg-secondary-hover flex justify-center rounded-md p-6 transition-colors"
+		href="/docs/style-guide"
+	>
+		Stye guide
 	</a>
 	<a
 		class="bg-secondary hover:bg-secondary-hover flex justify-center rounded-md p-6 transition-colors"
