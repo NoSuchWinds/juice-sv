@@ -7,8 +7,8 @@
 			orientation: {
 				horizontal: `flex-row [&>[data-slot]:has(~[data-slot])]:rounded-r-none [&>[data-slot]~[data-slot]]:rounded-l-none                [&>[data-slot]~[data-slot]]:border-l-0                            [&>[data-slot]:has(~[data-slot])]:border-r-border
 					[&>[data-slot]:has(~[data-slot])>[data-subslot]]:rounded-r-none      [&>[data-slot]~[data-slot]>[data-subslot]]:rounded-l-none [&>[data-slot]~[data-slot]>[data-subslot]:first-child]:border-l-0`,
-				vertical: `  flex-col [&>[data-slot]:has(~[data-slot])]:rounded-b-none [&>[data-slot]~[data-slot]]:rounded-t-none                [&>[data-slot]~[data-slot]]:border-t-0                            [&>[data-slot]:has(~[data-slot])]:border-r-border
-					[&>[data-slot]:has(~[data-slot])>[data-subslot]]:rounded-b-none      [&>[data-slot]~[data-slot]>[data-subslot]]:rounded-t-none [&>[data-slot]~[data-slot]>[data-subslot]:first-child]:border-t-0`
+				vertical: `  flex-col [&>[data-slot]:has(~[data-slot])]:rounded-b-none [&>[data-slot]~[data-slot]]:rounded-t-none                [&>[data-slot]~[data-slot]]:border-t-0                            [&>[data-slot]:has(~[data-slot])]:border-b-border
+					[&>[data-slot]:has(~[data-slot])>[data-subslot]]:rounded-b-none      [&>[data-slot]~[data-slot]>[data-subslot]]:rounded-t-none [&>[data-slot]~[data-slot]>[data-subslot]]:border-t-0`
 			}
 		},
 		defaultVariants: {

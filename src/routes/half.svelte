@@ -87,6 +87,8 @@
 
 	let selectedNumber2: string = $state('four');
 	let selectedNumber3: string | null = $state('four');
+
+	let number1 = $state(3);
 </script>
 
 <div class="bg-background text-foreground p-2 pb-[100vh]">
@@ -277,6 +279,15 @@
 					<p>Three</p>
 				</Tooltip.Content>
 			</Tooltip.Root>
+		</ButtonGroup.Root>
+
+		<h3>Vertical</h3>
+		<ButtonGroup.Root orientation="vertical">
+			<Button variant="secondary">Button</Button>
+			<Button variant="secondary">Button 2</Button>
+			<NumberInput bind:value={number1} min={1} max={5} />
+			<TimeInput bind:value={timeWidgetTime} />
+			<Input placeholder="Input" />
 		</ButtonGroup.Root>
 	</section>
 
