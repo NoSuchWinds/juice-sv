@@ -287,7 +287,6 @@
 			<Button variant="secondary">Button 2</Button>
 			<NumberInput bind:value={number1} min={1} max={5} />
 			<TimeInput bind:value={timeWidgetTime} />
-			<Input placeholder="Input" />
 		</ButtonGroup.Root>
 	</section>
 
