@@ -757,7 +757,7 @@
 			<ButtonGroup.Root>
 				<Button variant="secondary" size="icon"><Trash2 /></Button>
 				<Button variant="secondary">Action</Button>
-				<ButtonsSelectOne.Root bind:value={selectedNumber}>
+				<ButtonsSelectOne.Root bind:value={selectedNumber2}>
 					<ButtonsSelectOne.Item value="one">One</ButtonsSelectOne.Item>
 					<ButtonsSelectOne.Item value="two">Two</ButtonsSelectOne.Item>
 					<ButtonsSelectOne.Item value="three" size="icon" tooltipContent="Tree, like three :)"
