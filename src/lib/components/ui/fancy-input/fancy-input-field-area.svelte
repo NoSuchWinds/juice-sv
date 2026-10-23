@@ -3,7 +3,6 @@
 		'display' | 'possibledrag' | 'drag' | 'focus' | 'edit' | 'textedit';
 
 	export type FancyInputFieldAreaProps = {
-		position: 'inner' | 'outer';
 		keystrokeTime?: number; // time in ms to wait before resetting the keystroke buffer. Default: 1000
 		class?: string;
 		children: Snippet;
@@ -19,12 +18,7 @@
 		type NumberFieldContext
 	} from './context.ts';
 
-	let {
-		position,
-		class: className,
-		children,
-		keystrokeTime = 1000
-	}: FancyInputFieldAreaProps = $props();
+	let { class: className, children, keystrokeTime = 1000 }: FancyInputFieldAreaProps = $props();
 
 	let numberFields: NumberFieldContext[] = $state([]);
 	setNumberFieldsContext(numberFields);
