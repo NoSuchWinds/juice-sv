@@ -9,9 +9,6 @@ import ButtonStackItem, {
 	type FancyInputButtonStackItemProps
 } from './fancy-input-button-stack-item.svelte';
 import UpDown, { type FancyInputUpDownProps } from './fancy-input-up-down.svelte';
-import NumberFieldOld, {
-	type FancyInputNumberFieldProps as FancyInputNumberFieldOldProps
-} from './fancy-input-number-field copy.svelte';
 import NumberField, {
 	type FancyInputNumberFieldProps,
 	type StringifyOptions,
@@ -47,9 +44,6 @@ export {
 	UpDown,
 	type FancyInputUpDownProps,
 	type FancyInputUpDownProps as UpDownProps,
-	NumberFieldOld,
-	type FancyInputNumberFieldOldProps,
-	type FancyInputNumberFieldOldProps as NumberFieldOldProps,
 	NumberField,
 	type FancyInputNumberFieldProps,
 	type FancyInputNumberFieldProps as NumberFieldProps,
