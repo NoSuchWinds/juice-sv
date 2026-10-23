@@ -3,17 +3,16 @@
 		shape?: 'default' | 'icon';
 		class?: string;
 		children?: Snippet;
-		border?: '' | 'r' | 'l' | 'rl';
 		onclick?: MouseEventHandler<HTMLElement>;
 		'aria-hidden'?: boolean;
 	};
 
 	export const fancyInputButtonVariants = tv({
-		base: `focus-ring flex cursor-pointer items-center px-1 ${fancyInputItemVariants({ bg: 'grey', doHover: true })}`,
+		base: `focus-ring flex cursor-pointer items-center px-1 active:not-aria-[haspopup]:translate-y-px ${fancyInputItemVariants({ bg: 'grey', doHover: true })}`,
 		variants: {
 			shape: {
 				default: '',
-				icon: "in-data-[fancy-input-size=sm]:size-sm justify-center in-data-[fancy-input-size=default]:size-8 in-data-[fancy-input-size=lg]:size-10 in-data-[fancy-input-size=xs]:size-6 [&_svg:not([class*='size-'])]:size-4 in-data-[fancy-input-size=xs]:[&_svg:not([class*='size-'])]:size-3"
+				icon: "in-data-[fancy-input-size=sm]:size-7 justify-center in-data-[fancy-input-size=default]:size-8 in-data-[fancy-input-size=lg]:size-10 in-data-[fancy-input-size=xs]:size-6 [&_svg:not([class*='size-'])]:size-4 in-data-[fancy-input-size=xs]:[&_svg:not([class*='size-'])]:size-3"
 			}
 		}
 	});
@@ -30,7 +29,6 @@
 		shape = 'default',
 		class: className,
 		children,
-		border = '',
 		onclick,
 		'aria-hidden': ariaHide = false
 	}: FancyInputButtonProps = $props();
@@ -39,30 +37,14 @@
 {#if ariaHide}
 	<div
 		data-subslot
-		class={cn(
-			fancyInputButtonVariants({ shape }),
-			// 'group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',
-			// border.includes('r') ? 'border-r-input border-r' : '',
-			// border.includes('l') ? 'border-l-input border-l' : '',
-			className
-		)}
+		class={cn(fancyInputButtonVariants({ shape }), className)}
 		aria-hidden={true}
 		{onclick}
 	>
 		{@render children?.()}
 	</div>
 {:else}
-	<button
-		data-subslot
-		class={cn(
-			fancyInputButtonVariants({ shape }),
-			// 'group-[.fancy-input-root]:first:rounded-l-sm group-[.fancy-input-root]:last:rounded-r-sm',
-			// border.includes('r') ? 'border-r-input border-r' : '',
-			// border.includes('l') ? 'border-l-input border-l' : '',
-			className
-		)}
-		{onclick}
-	>
+	<button data-subslot class={cn(fancyInputButtonVariants({ shape }), className)} {onclick}>
 		{@render children?.()}
 	</button>
 {/if}
