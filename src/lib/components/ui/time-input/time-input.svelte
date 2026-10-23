@@ -28,8 +28,7 @@
 </script>
 
 <FancyInput.Root data-slot="time-input" {size}>
-	<FancyInput.FieldArea position="outer" class="gap-0.5">
-		<!-- <FancyInput.ContentArea class="gap-0.5"> -->
+	<FancyInput.FieldArea class="gap-0.5">
 		<FancyInput.NumberField
 			class="w-[2ch]"
 			valueName="hour"
@@ -59,9 +58,8 @@
 				hour = hour === 23 ? 0 : hour + 1;
 			}}
 		/>
-		<!-- </FancyInput.ContentArea> -->
 	</FancyInput.FieldArea>
-	<FancyInput.Button shape="icon" border="l">
+	<FancyInput.Button shape="icon">
 		<Clock size={14} />
 	</FancyInput.Button>
 </FancyInput.Root>

@@ -57,7 +57,7 @@
 </script>
 
 <FancyInput.Root data-slot="number-input" {size} class={className} {style}>
-	<FancyInput.FieldArea position="outer" class="gap-0.5 rounded-r-none focus:z-0">
+	<FancyInput.FieldArea>
 		<FancyInput.NumberField
 			class="justify-end"
 			style={`width: ${maxWidth}ch;`}
