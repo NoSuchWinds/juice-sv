@@ -519,35 +519,40 @@
 	<section>
 		<h2>FancyInput</h2>
 
-		<!-- <FancyInput.Root>
-			<FancyInput.Button border="r" ariaHide={true}>Hi</FancyInput.Button>
-			<FancyInput.ContentArea class="gap-0.5">
-				<FancyInput.NumberField value={10} min={0} max={24} wholeDigits={2} />
+		<FancyInput.Root>
+			<FancyInput.Button class="px-2">Hello</FancyInput.Button>
+			<FancyInput.FieldArea class="gap-0.5">
+				<FancyInput.OrderedListField
+					valueName="weekDay"
+					value="mon"
+					values={[
+						{ value: 'mon', display: 'Monday' },
+						{ value: 'tue', display: 'Tuesday' },
+						{ value: 'wed', display: 'Wednesday' },
+						{ value: 'thu', display: 'Thursday' },
+						{ value: 'fri', display: 'Friday' }
+					]}
+				/>
+				<FancyInput.NumberField valueName="hour" value={10} min={0} max={24} />
 				:
-				<FancyInput.NumberField value={28} min={0} max={60} wholeDigits={2} />
-			</FancyInput.ContentArea>
-			<FancyInput.UpDown border="l" />
-			<FancyInput.Button
-        border="l"
-        ariaHide={false}
-        class="bg-destructive hover:bg-destructive/75 text-white"
-      >
-        <Trash2 size={16} />
-      </FancyInput.Button>
-		</FancyInput.Root> -->
+				<FancyInput.NumberField valueName="minute" value={28} min={0} max={60} />
+			</FancyInput.FieldArea>
+			<FancyInput.UpDown />
+			<FancyInput.Button shape="icon" variant="destructive">
+				<Trash2 size={16} />
+			</FancyInput.Button>
+		</FancyInput.Root>
 	</section>
 
 	<section>
 		<h2>TimeInput</h2>
 
-		<TimeInput bind:value={timeWidgetTime} />
-		<br />
-
-		<input type="time" name="" id="" />
-
-		<br />
-
-		<Input type="time" />
+		<div class="flex flex-col items-start gap-2">
+			<TimeInput bind:value={timeWidgetTime} />
+			<TimeInput bind:value={timeWidgetTime} size="sm" />
+			<input type="time" name="" id="" />
+			<Input type="time" />
+		</div>
 	</section>
 
 	<section>

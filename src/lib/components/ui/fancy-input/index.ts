@@ -14,6 +14,10 @@ import NumberField, {
 	type StringifyOptions,
 	type NumberFieldActions
 } from './fancy-input-number-field.svelte';
+import OrderedListField, {
+	type FancyInputOrderedListFieldProps,
+	type OrderedListFieldActions
+} from './fancy-input-ordered-list-field.svelte';
 import FieldArea, {
 	// FancyInputSubValueNumerical,
 	// FancyInputSubValueOrderedList,
@@ -51,6 +55,10 @@ export {
 	type StringifyOptions as NumberFieldStringifyOptions,
 	type NumberFieldActions,
 	type NumberFieldActions as NumberFieldActionsType,
+	OrderedListField,
+	type FancyInputOrderedListFieldProps,
+	type FancyInputOrderedListFieldProps as OrderedListFieldProps,
+	type OrderedListFieldActions,
 	FieldArea,
 	// FancyInputSubValueNumerical,
 	// FancyInputSubValueNumerical as SubValueNumerical,

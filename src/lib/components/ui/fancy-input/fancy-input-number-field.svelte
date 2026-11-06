@@ -70,7 +70,7 @@
 	import { cn, formatNum } from '$lib/utils.js';
 	import {
 		// getGetNumberFieldByNameContext,
-		getNumberFieldsContext,
+		getFieldsContext,
 		type NumberFieldContext
 	} from './context.ts';
 	import type { FancyInputFieldState } from './fancy-input-field-area.svelte';
@@ -157,7 +157,7 @@
 
 	let textInput: HTMLInputElement;
 
-	let numberFields = getNumberFieldsContext();
+	let numberFields = getFieldsContext();
 	const thisField: NumberFieldContext = {
 		fieldType: 'number',
 		get name() {

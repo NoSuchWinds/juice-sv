@@ -14,20 +14,21 @@
 	import { onMount, type Snippet } from 'svelte';
 	import {
 		// setGetNumberFieldByNameContext,
-		setNumberFieldsContext,
-		type NumberFieldContext
+		setFieldsContext,
+		type NumberFieldContext,
+		type FieldContext
 	} from './context.ts';
 
 	let { class: className, children, keystrokeTime = 1000 }: FancyInputFieldAreaProps = $props();
 
-	let numberFields: NumberFieldContext[] = $state([]);
-	setNumberFieldsContext(numberFields);
+	let fields: FieldContext[] = $state([]);
+	setFieldsContext(fields);
 
 	let bigState: FancyInputFieldState = $state('display');
 	let currentSubValueName: string | null = $state(null);
-	let currentSubValue: NumberFieldContext | null = $derived.by(() => {
+	let currentSubValue: FieldContext | null = $derived.by(() => {
 		if (currentSubValueName === null) return null;
-		let subValue = numberFields.find((e) => e.name === currentSubValueName);
+		let subValue = fields.find((e) => e.name === currentSubValueName);
 		return subValue ?? null;
 	});
 
@@ -39,9 +40,9 @@
 	$effect(() => {
 		// sync bigState to individual subvalue fieldStates
 		if (bigState === 'display' || currentSubValueName === null) {
-			numberFields.forEach((subValue) => (subValue.fieldState = 'display'));
+			fields.forEach((subValue) => (subValue.fieldState = 'display'));
 		} else if (bigState === 'focus') {
-			numberFields.forEach((subValue) => (subValue.fieldState = 'display'));
+			fields.forEach((subValue) => (subValue.fieldState = 'display'));
 			if (currentSubValue) currentSubValue.fieldState = 'focus';
 		}
 		keystrokeBuffer = '';
@@ -50,19 +51,19 @@
 
 	function nextField(): boolean {
 		if (currentSubValueName === null) return false;
-		let currentIndex = numberFields.findIndex((sv) => sv.name === currentSubValueName);
+		let currentIndex = fields.findIndex((sv) => sv.name === currentSubValueName);
 		if (currentIndex === -1) return false;
-		if (currentIndex < numberFields.length - 1) {
-			currentSubValueName = numberFields[currentIndex + 1].name;
+		if (currentIndex < fields.length - 1) {
+			currentSubValueName = fields[currentIndex + 1].name;
 			return true;
 		} else return false;
 	}
 	function prevField(): boolean {
 		if (currentSubValueName === null) return false;
-		let currentIndex = numberFields.findIndex((sv) => sv.name === currentSubValueName);
+		let currentIndex = fields.findIndex((sv) => sv.name === currentSubValueName);
 		if (currentIndex === -1) return false;
 		if (currentIndex > 0) {
-			currentSubValueName = numberFields[currentIndex - 1].name;
+			currentSubValueName = fields[currentIndex - 1].name;
 			return true;
 		} else return false;
 	}
@@ -84,9 +85,7 @@
 			}
 			numberFieldNames.push(name);
 		});
-		numberFields.sort(
-			(a, b) => numberFieldNames.indexOf(a.name) - numberFieldNames.indexOf(b.name)
-		);
+		fields.sort((a, b) => numberFieldNames.indexOf(a.name) - numberFieldNames.indexOf(b.name));
 
 		const documentClickhandler = (e: PointerEvent) => {
 			if (fieldArea.contains(e.target as Node)) {
@@ -112,7 +111,7 @@
 		fieldArea.addEventListener('mousedown', (e) => {
 			const fieldElement = (e.target as HTMLElement).closest('[data-fancy-input-field]');
 			const valueName = fieldElement?.getAttribute('data-value-name');
-			const field = numberFields.find((f) => f.name === valueName);
+			const field = fields.find((f) => f.name === valueName);
 			if (!fieldElement || !valueName) return;
 			bigState = 'possibledrag';
 			let lastDragPos = { x: e.screenX, y: e.screenY };
@@ -146,8 +145,8 @@
 			setTimeout(() => {
 				if (!fieldArea.matches(':focus-visible')) return;
 				bigState = 'focus';
-				if (isShiftTabbing) currentSubValueName = numberFields[numberFields.length - 1].name;
-				else currentSubValueName = numberFields[0].name;
+				if (isShiftTabbing) currentSubValueName = fields[fields.length - 1].name;
+				else currentSubValueName = fields[0].name;
 			}, 0);
 		});
 
