@@ -29,6 +29,7 @@
 <div
 	class={cn(ButtonsSelectOne.rootVariants({ orientation }), className)}
 	data-slot="buttons-select-many"
+	data-orientation={orientation}
 >
 	{@render children?.()}
 </div>

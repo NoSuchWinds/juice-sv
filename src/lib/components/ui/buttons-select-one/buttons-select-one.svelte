@@ -7,7 +7,7 @@
 	};
 
 	export const buttonsSelectOneVariants = tv({
-		base: `${buttonish.base} flex w-fit border-none`,
+		base: `${buttonish.base} flex w-fit border-none items-stretch`,
 		variants: {
 			orientation: {
 				horizontal:
@@ -44,6 +44,7 @@
 <div
 	class={cn(buttonsSelectOneVariants({ orientation }), className, '')}
 	data-slot="buttons-select-many"
+	data-orientation={orientation}
 >
 	{@render children?.()}
 </div>

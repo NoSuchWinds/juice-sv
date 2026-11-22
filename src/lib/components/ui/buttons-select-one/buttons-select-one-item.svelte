@@ -8,7 +8,7 @@
 	};
 
 	export const buttonsSelectOneItemVariants = tv({
-		base: `border-y cursor-pointer text-sm focus-ring font-medium active:not-aria-[haspopup]:translate-y-px inline-flex shrink-0 items-center justify-center whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0`,
+		base: `in-data-[orientation="horizontal"]:border-y in-data-[orientation="vertical"]:border-x cursor-pointer text-sm focus-ring font-medium active:not-aria-[haspopup]:translate-y-px inline-flex shrink-0 items-center justify-center whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0`,
 		variants: {
 			size: {
 				default: `${buttonish.default} px-4`,

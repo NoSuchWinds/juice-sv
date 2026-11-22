@@ -752,7 +752,7 @@
 			</ButtonsSelectOneOrZero.Root>
 		</div>
 
-		<div class="flex flex-row items-center gap-4">
+		<div class="mb-4 flex flex-row items-center gap-4">
 			In ButtonGroup
 			<ButtonGroup.Root>
 				<Button variant="secondary" size="icon"><Trash2 /></Button>
@@ -786,6 +786,67 @@
 					>
 				</ButtonsSelectMany.Root>
 			</ButtonGroup.Root>
+		</div>
+
+		<div class="flex flex-row items-center gap-4">
+			Vertical
+
+			<ButtonsSelectMany.Root orientation="vertical">
+				<ButtonsSelectMany.Item bind:checked={oneChecked}>One</ButtonsSelectMany.Item>
+				<ButtonsSelectMany.Item bind:checked={twoChecked}>Two</ButtonsSelectMany.Item>
+				<ButtonsSelectMany.Item bind:checked={threeChecked} tooltipContent="Tree, like three :)"
+					><TreePine /></ButtonsSelectMany.Item
+				>
+				<ButtonsSelectMany.Item bind:checked={fourChecked}>
+					Four
+					{#snippet tooltipContent()}
+						<math>
+							<mn>2</mn>
+							<mo>+</mo>
+							<mn>2</mn>
+						</math>
+					{/snippet}
+				</ButtonsSelectMany.Item>
+				<ButtonsSelectMany.Item bind:checked={fiveChecked}><Tally5 /></ButtonsSelectMany.Item>
+			</ButtonsSelectMany.Root>
+
+			<ButtonsSelectOne.Root bind:value={selectedNumber2} orientation="vertical">
+				<ButtonsSelectOne.Item value="one">One</ButtonsSelectOne.Item>
+				<ButtonsSelectOne.Item value="two">Two</ButtonsSelectOne.Item>
+				<ButtonsSelectOne.Item value="three" tooltipContent="Tree, like three :)"
+					><TreePine /></ButtonsSelectOne.Item
+				>
+				<ButtonsSelectOne.Item value="four">
+					Four
+					{#snippet tooltipContent()}
+						<math>
+							<mn>2</mn>
+							<mo>+</mo>
+							<mn>2</mn>
+						</math>
+					{/snippet}
+				</ButtonsSelectOne.Item>
+				<ButtonsSelectOne.Item value="five"><Tally5 /></ButtonsSelectOne.Item>
+			</ButtonsSelectOne.Root>
+
+			<ButtonsSelectOneOrZero.Root bind:value={selectedNumber3} orientation="vertical">
+				<ButtonsSelectOneOrZero.Item value="one">One</ButtonsSelectOneOrZero.Item>
+				<ButtonsSelectOneOrZero.Item value="two">Two</ButtonsSelectOneOrZero.Item>
+				<ButtonsSelectOneOrZero.Item value="three" tooltipContent="Tree, like three :)"
+					><TreePine /></ButtonsSelectOneOrZero.Item
+				>
+				<ButtonsSelectOneOrZero.Item value="four">
+					Four
+					{#snippet tooltipContent()}
+						<math>
+							<mn>2</mn>
+							<mo>+</mo>
+							<mn>2</mn>
+						</math>
+					{/snippet}
+				</ButtonsSelectOneOrZero.Item>
+				<ButtonsSelectOneOrZero.Item value="five"><Tally5 /></ButtonsSelectOneOrZero.Item>
+			</ButtonsSelectOneOrZero.Root>
 		</div>
 	</section>
 </div>
