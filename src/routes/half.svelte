@@ -374,6 +374,33 @@
 	</section>
 
 	<section>
+		<h2>Select</h2>
+
+		<Select.Root
+			type="single"
+			items={[
+				{ value: 'one', label: 'One' },
+				{ value: 'two', label: 'Two' },
+				{ value: 'three', label: 'Three' },
+				{ value: 'four', label: 'Four' }
+			]}
+		>
+			<Select.Trigger class="">
+				<Select.Value placeholder="Placeholder" />
+			</Select.Trigger>
+			<Select.Content>
+				<Select.Group>
+					<Select.Label>Numbers</Select.Label>
+					<Select.Item value="one">One</Select.Item>
+					<Select.Item value="two">Two</Select.Item>
+					<Select.Item value="three">Three</Select.Item>
+					<Select.Item value="four">Four</Select.Item>
+				</Select.Group>
+			</Select.Content>
+		</Select.Root>
+	</section>
+
+	<section>
 		<h2>SingleSelect</h2>
 
 		<SingleSelect options={numbers} bind:value={selectedNumber} />
@@ -550,9 +577,11 @@
 					<Select.Root type="single">
 						<Select.Trigger {size}>Select</Select.Trigger>
 						<Select.Content>
-							{#each numbers as { label, value, disabled }}
-								<Select.Item {value} {disabled}>{label}</Select.Item>
-							{/each}
+							<Select.Group>
+								{#each numbers as { label, value, disabled }}
+									<Select.Item {value} {disabled}>{label}</Select.Item>
+								{/each}
+							</Select.Group>
 						</Select.Content>
 					</Select.Root>
 					<Input {size} type="text" placeholder="Input" class="w-20" />
@@ -586,9 +615,11 @@
 						<Select.Root type="single">
 							<Select.Trigger {size}>Select</Select.Trigger>
 							<Select.Content>
-								{#each numbers as { label, value, disabled }}
-									<Select.Item {value} {disabled}>{label}</Select.Item>
-								{/each}
+								<Select.Group>
+									{#each numbers as { label, value, disabled }}
+										<Select.Item {value} {disabled}>{label}</Select.Item>
+									{/each}
+								</Select.Group>
 							</Select.Content>
 						</Select.Root>
 						<Input {size} type="text" placeholder="Input" class="w-20" />

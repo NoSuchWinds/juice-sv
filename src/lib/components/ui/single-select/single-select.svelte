@@ -39,7 +39,7 @@
 
 <!-- TODO: add <Label> compatibility -->
 
-<Select.Root bind:value type="single">
+<Select.Root bind:value type="single" items={options}>
 	<Select.Trigger {size}>
 		<div class="flex flex-col items-start">
 			<div>
@@ -51,8 +51,10 @@
 		</div>
 	</Select.Trigger>
 	<Select.Content>
-		{#each options as option}
-			<Select.Item {...option}>{option.label}</Select.Item>
-		{/each}
+		<Select.Group>
+			{#each options as option}
+				<Select.Item {...option}>{option.label}</Select.Item>
+			{/each}
+		</Select.Group>
 	</Select.Content>
 </Select.Root>
