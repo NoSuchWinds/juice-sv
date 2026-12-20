@@ -19,7 +19,6 @@ export { Label } from './components/ui/label/index.js';
 // MathField
 // MathNumberSwitch
 export { NumberInput } from './components/ui/number-input/index.ts';
-export { NumberInputOld } from './components/ui/number-input-old/index.ts';
 export { Popover } from './components/ui/popover/index.js';
 export * as Select from './components/ui/select/index.js';
 export { Separator } from './components/ui/separator/index.js';

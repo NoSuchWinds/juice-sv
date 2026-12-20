@@ -17,7 +17,6 @@
 		SingleSelect,
 		Tooltip,
 		NumberInput,
-		NumberInputOld,
 		// MathField,
 		// MathNumberSwitch,
 		FancyInput,
@@ -414,23 +413,6 @@
 			<Tooltip.Trigger>Hover</Tooltip.Trigger>
 			<Tooltip.Content>I'm a tooltip!</Tooltip.Content>
 		</Tooltip.Root>
-	</section>
-
-	<section>
-		<h2>NumberInputOld</h2>
-
-		<div class="flex flex-col items-start gap-1">
-			<NumberInputOld
-				min={0}
-				value={25}
-				max={100}
-				step={1}
-				altstep={0.1}
-				shiftstep={10}
-				precision={0.01}
-				hideTooltip={true}
-			/>
-		</div>
 	</section>
 
 	<section>
