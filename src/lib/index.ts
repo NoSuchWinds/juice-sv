@@ -2,7 +2,6 @@
 // TODO: some components have only Foo.Bar; others also include Foo.FooBar
 
 export * from './components/resize-observer-provider/index.ts';
-export { ButtonOld } from './components/ui/button-old/index.ts';
 export { Button } from './components/ui/button/index.ts';
 export * as ButtonGroup from './components/ui/button-group/index.js';
 export * as ButtonsSelectMany from './components/ui/buttons-select-many/index.js';

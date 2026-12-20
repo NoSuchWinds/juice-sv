@@ -1,6 +1,5 @@
 <script lang="ts">
 	import {
-		ButtonOld,
 		Button,
 		ButtonGroup,
 		ButtonsSelectMany,
@@ -94,53 +93,6 @@
 <div class="bg-background text-foreground p-2 pb-[100vh]">
 	<h1 class="mb-4 text-3xl font-bold">Components</h1>
 
-	<section>
-		<h2>ButtonOld</h2>
-
-		<div class="flex flex-col gap-2">
-			<div>
-				Small:
-				<ButtonOld size="sm" variant="default">Primary</ButtonOld>
-				<ButtonOld size="sm" variant="secondary">Secondary</ButtonOld>
-				<ButtonOld size="sm" variant="destructive">Destructive</ButtonOld>
-				<ButtonOld size="sm" variant="ghost">Ghost</ButtonOld>
-				<ButtonOld size="sm" variant="outline">Outline</ButtonOld>
-			</div>
-			<div>
-				Default:
-				<ButtonOld size="default" variant="default">Primary</ButtonOld>
-				<ButtonOld size="default" variant="secondary">Secondary</ButtonOld>
-				<ButtonOld size="default" variant="destructive">Destructive</ButtonOld>
-				<ButtonOld size="default" variant="ghost">Ghost</ButtonOld>
-				<ButtonOld size="default" variant="outline">Outline</ButtonOld>
-			</div>
-			<div>
-				Large:
-				<ButtonOld size="lg" variant="default">Primary</ButtonOld>
-				<ButtonOld size="lg" variant="secondary">Secondary</ButtonOld>
-				<ButtonOld size="lg" variant="destructive">Destructive</ButtonOld>
-				<ButtonOld size="lg" variant="ghost">Ghost</ButtonOld>
-				<ButtonOld size="lg" variant="outline">Outline</ButtonOld>
-			</div>
-			<div>
-				Icon:
-				<ButtonOld size="icon" variant="default"><X /></ButtonOld>
-				<ButtonOld size="icon" variant="secondary"><X /></ButtonOld>
-				<ButtonOld size="icon" variant="destructive"><X /></ButtonOld>
-				<ButtonOld size="icon" variant="ghost"><X /></ButtonOld>
-				<ButtonOld size="icon" variant="outline"><X /></ButtonOld>
-			</div>
-			<div>
-				Disabled:
-				<ButtonOld disabled size="default" variant="default">Primary</ButtonOld>
-				<ButtonOld disabled size="default" variant="secondary">Secondary</ButtonOld>
-				<ButtonOld disabled size="default" variant="destructive">Destructive</ButtonOld>
-				<ButtonOld disabled size="default" variant="ghost">Ghost</ButtonOld>
-				<ButtonOld disabled size="default" variant="outline">Outline</ButtonOld>
-			</div>
-		</div>
-	</section>
-
 	<section class="">
 		<h2>Button</h2>
 
@@ -199,27 +151,21 @@
 			</div>
 			<div class="flex flex-row items-stretch">
 				<div class="bg-secondary flex flex-col items-center gap-2 px-4 py-2">
-					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
 					<Button size="default" variant="destructive">Hello</Button>
 				</div>
 				<div class="flex flex-col items-center gap-2 bg-gray-200 px-4 py-2">
-					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
 					<Button size="default" variant="destructive">Hello</Button>
 				</div>
 				<div class="flex flex-col items-center gap-2 bg-gray-300 px-4 py-2">
-					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
 					<Button size="default" variant="destructive">Hello</Button>
 				</div>
 				<div class="flex flex-col items-center gap-2 bg-slate-300 px-4 py-2">
-					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
 					<Button size="default" variant="destructive">Hello</Button>
 				</div>
 				<div class="flex flex-col items-center gap-2 bg-gray-700 px-4 py-2">
-					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
 					<Button size="default" variant="destructive">Hello</Button>
 				</div>
 				<div class="flex flex-col items-center gap-2 bg-black px-4 py-2">
-					<ButtonOld size="default" variant="destructive">Hello</ButtonOld>
 					<Button size="default" variant="destructive">Hello</Button>
 				</div>
 			</div>
@@ -296,7 +242,7 @@
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
 				{#snippet child({ props })}
-					<ButtonOld {...props}>Open menu</ButtonOld>
+					<Button {...props}>Open menu</Button>
 				{/snippet}
 			</DropdownMenu.Trigger>
 			<DropdownMenu.Content>
@@ -386,7 +332,7 @@
 			</Card.Header>
 			<Card.Content>Card content card content card card card content content content.</Card.Content>
 			<Card.Footer>
-				<ButtonOld>Footer button</ButtonOld>
+				<Button>Footer button</Button>
 			</Card.Footer>
 		</Card.Root>
 	</section>
@@ -397,7 +343,7 @@
 		<Dialog.Root>
 			<Dialog.Trigger>
 				{#snippet child({ props })}
-					<ButtonOld {...props}>Open dialog</ButtonOld>
+					<Button {...props}>Open dialog</Button>
 				{/snippet}
 			</Dialog.Trigger>
 			<Dialog.Content>
