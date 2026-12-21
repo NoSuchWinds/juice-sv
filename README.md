@@ -1,4 +1,4 @@
-# UnIdentified
+# Jane’s UI Components Etc.
 
 A UI and component library for SvelteKit apps, based on [shadcn-svelte](https://shadcn-svelte.com/) and [bits-ui](https://www.bits-ui.com/).
 
