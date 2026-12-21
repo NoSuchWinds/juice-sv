@@ -73,9 +73,6 @@
 	"keywords": [
 		"svelte"
 	],
-	"publishConfig": {
-		"@nosuchwinds:registry": "https://npm.pkg.github.com"
-	},
 	"devEngines": {
 		"runtime": {
 			"name": "node",
