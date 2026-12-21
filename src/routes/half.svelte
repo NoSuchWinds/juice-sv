@@ -11,7 +11,6 @@
 		Tabs,
 		Card,
 		Dialog,
-		TableDownloadWidget,
 		Input,
 		Select,
 		SingleSelect,
@@ -20,12 +19,15 @@
 		// MathField,
 		// MathNumberSwitch,
 		FancyInput,
-		ClockWidget,
 		TimeInput,
 		RadioGroup,
 		Popover,
 		getResizeObserver
 	} from '$lib/index.js';
+	import TableDownloadWidget from '$lib/components/ui/table-download-widget/table-download-widget.svelte';
+	import ClockWidget, {
+		type ClockWidgetProps
+	} from '$lib/components/ui/clock-widget/clock-widget.svelte';
 
 	import { convertLatexToMarkup, convertLatexToMathMl } from 'mathlive';
 
@@ -58,7 +60,7 @@
 	// 	}, 2000);
 	// });
 
-	let clockWidgetTime: ClockWidget.Props = $state({
+	let clockWidgetTime: ClockWidgetProps = $state({
 		includeSeconds: true,
 		clockType: '12hour',
 		hours: 4,
