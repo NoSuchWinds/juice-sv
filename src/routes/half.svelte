@@ -495,8 +495,8 @@
 	<section>
 		<h2>TimeInput</h2>
 
-		<TimeInput bind:value={timeWidgetTime} />
-		<br />
+		<TimeInput bind:value={timeWidgetTime} showSeconds={true} />
+		<div>{timeWidgetTime.toString()}</div>
 
 		<input type="time" name="" id="" />
 

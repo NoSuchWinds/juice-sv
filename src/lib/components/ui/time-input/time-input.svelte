@@ -2,10 +2,8 @@
 	export type TimeInputProps = {
 		value: Temporal.PlainTime;
 		showSeconds?: boolean;
-		show24Hour?: boolean;
+		// show24Hour?: boolean;
 		size?: Size;
-		// hour: number;
-		// minute: number;
 	};
 </script>
 
@@ -13,27 +11,38 @@
 	import { FancyInput } from '$lib/index.js';
 	import { Clock } from '@lucide/svelte';
 	import type { NumberFieldActions } from '../fancy-input/fancy-input-number-field.svelte';
-	import Button from '../button/button.svelte';
 	import type { Size } from '$lib/utils.js';
 
 	let {
 		value = $bindable(),
 		showSeconds = false,
-		show24Hour = true,
+		// show24Hour = true,
 		size
 	}: TimeInputProps = $props();
 
-	let hour = $state(2);
-	let minute = $state(23);
+	// svelte-ignore non_reactive_update
+	let hourActions: NumberFieldActions,
+		minuteActions: NumberFieldActions,
+		secondActions: NumberFieldActions;
+
+	function setHour(val: number) {
+		value = value.with({ hour: val });
+	}
+	function setMinute(val: number) {
+		value = value.with({ minute: val });
+	}
+	function setSecond(val: number) {
+		value = value.with({ second: val });
+	}
 </script>
 
 <FancyInput.Root data-slot="time-input" {size}>
 	<FancyInput.FieldArea position="outer" class="gap-0.5">
-		<!-- <FancyInput.ContentArea class="gap-0.5"> -->
 		<FancyInput.NumberField
 			class="w-[2ch]"
 			valueName="hour"
-			bind:value={hour}
+			bind:value={() => value.hour, setHour}
+			bind:actions={hourActions}
 			min={0}
 			max={23}
 			stringify={{ fractionDigits: 0, wholeDigits: 2 }}
@@ -45,21 +54,44 @@
 		<FancyInput.NumberField
 			class="w-[2ch]"
 			valueName="minute"
-			bind:value={minute}
+			bind:value={() => value.minute, setMinute}
+			bind:actions={minuteActions}
 			min={0}
 			max={59}
 			shiftStep={5}
 			stringify={{ fractionDigits: 0, wholeDigits: 2 }}
 			afterMin={(wouldBe) => {
-				minute = wouldBe + 60;
-				hour = hour === 0 ? 23 : hour - 1;
+				setMinute(wouldBe + 60);
+				hourActions.decrement();
 			}}
 			afterMax={(wouldBe) => {
-				minute = wouldBe - 60;
-				hour = hour === 23 ? 0 : hour + 1;
+				setMinute(wouldBe - 60);
+				hourActions.increment();
 			}}
+			nextStrings={[':']}
 		/>
-		<!-- </FancyInput.ContentArea> -->
+		{#if showSeconds}
+			:
+			<FancyInput.NumberField
+				class="w-[2ch]"
+				valueName="second"
+				bind:value={() => value.second, setSecond}
+				bind:actions={secondActions}
+				min={0}
+				max={59}
+				shiftStep={5}
+				stringify={{ fractionDigits: 0, wholeDigits: 2 }}
+				afterMin={(wouldBe) => {
+					setSecond(wouldBe + 60);
+					minuteActions.decrement();
+				}}
+				afterMax={(wouldBe) => {
+					setSecond(wouldBe - 60);
+					minuteActions.increment();
+				}}
+				nextStrings={[':']}
+			/>
+		{/if}
 	</FancyInput.FieldArea>
 	<FancyInput.Button shape="icon" border="l">
 		<Clock size={14} />
