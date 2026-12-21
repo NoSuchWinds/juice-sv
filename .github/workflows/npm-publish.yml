@@ -34,4 +34,7 @@ jobs:
           node-version: 22
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
+      - run: node -v
+      - run: npm -v
+      - run: pnpm -v
       - run: pnpm publish --access public --no-git-checks
